@@ -1,0 +1,14 @@
+# soundsgoodai/Zipformer-cr-ctc-transducer-XL-290M (ONNX export with a dynamic time axis), offline transducer
+model: zipformer-xl-290m
+adapter: sherpa_onnx
+args:
+  encoder: <path to soundsgoodai/Zipformer-cr-ctc-transducer-XL-290M-onnx-eval/encoder-epoch-1-avg-1.onnx>
+  decoder: <path to soundsgoodai/Zipformer-cr-ctc-transducer-XL-290M-onnx-eval/decoder-epoch-1-avg-1.onnx>
+  joiner: <path to soundsgoodai/Zipformer-cr-ctc-transducer-XL-290M-onnx-eval/joiner-epoch-1-avg-1.onnx>
+  tokens: <path to soundsgoodai/Zipformer-cr-ctc-transducer-XL-290M-onnx-eval/tokens.txt>
+  mode: offline
+  max_active_paths: 10
+chunk_length_s: 30
+batch_size: 16
+langs:
+  en: {}

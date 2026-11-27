@@ -1,0 +1,10 @@
+# openai/whisper-small (multilingual), language forced
+model: whisper-small
+adapter: whisper
+args:
+  model_id: <path to openai/whisper-small>
+  dtype: fp16
+chunk_length_s: 30
+batch_size: 16
+langs:
+  zh: {}

@@ -1,0 +1,10 @@
+# AudenAI/auden-asr-zh-en via the auden package (source dir on sys.path); one recording at a time
+model: auden-asr-zh-en
+adapter: auden
+args:
+  model_dir: <path to AudenAI/auden-asr-zh-en>
+  auden_src: <path to AudenAI/Auden/src>
+chunk_length_s: 30
+batch_size: 1
+langs:
+  zh: {}

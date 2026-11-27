@@ -1,0 +1,12 @@
+# csukuangfj/sherpa-onnx-paraformer-zh-small-2024-03-09 (only published as int8)
+model: paraformer-zh-small-int8
+adapter: sherpa_onnx
+args:
+  model: <path to csukuangfj/sherpa-onnx-paraformer-zh-small-2024-03-09/model.int8.onnx>
+  model_type: paraformer
+  tokens: <path to csukuangfj/sherpa-onnx-paraformer-zh-small-2024-03-09/tokens.txt>
+  mode: offline
+chunk_length_s: 30
+batch_size: 16
+langs:
+  zh: {}

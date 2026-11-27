@@ -1,0 +1,321 @@
+# zh (v1): the benchmark definition. Changing any leaf, rule or normalizer means a new version.
+#
+# Scoring: each leaf gets a corpus-level CER (errors / reference tokens). A component is the
+# unweighted mean of its leaves; a group is the unweighted mean of its components; the global score is
+# the unweighted mean of ALL components (not of the groups). Every level is rounded to 2 decimals before
+# it is averaged further, exactly as in the published tables.
+#
+# `fingerprints` (filled by `python -m bench fingerprint`) pins every leaf: number of utterances, total
+# audio seconds and sha256 of the reference texts. `verify` refuses to score data that does not match.
+name: zh
+version: v1
+lang: zh
+metric: CER
+groups:
+  read:
+    aishell1:
+    - aishell1/zh/test
+    thchs30:
+    - thchs30/zh/test
+    fleurs:
+    - fleurs/zh/test
+  conversation:
+    wenetspeech-net:
+    - wenetspeech/zh/test/net
+    wenetspeech-meeting:
+    - wenetspeech/zh/test/meeting
+    magicdata-ramc:
+    - magicdata-ramc/zh/test/segment
+    alimeeting-near:
+    - alimeeting/zh/test/near
+    alimeeting-far:
+    - alimeeting/zh/test/far
+    aishell4:
+    - aishell4/zh/test
+    aishell5-eval1-near:
+    - aishell5/zh/test/eval1/near
+    aishell5-eval1-far:
+    - aishell5/zh/test/eval1/far
+  accent:
+    mandarin-heavy-accent:
+    - mandarin-heavy-accent/zh/test
+  domain:
+    speechio:
+    - speechio/zh/test/SPEECHIO_ASR_ZH00001
+    - speechio/zh/test/SPEECHIO_ASR_ZH00002
+    - speechio/zh/test/SPEECHIO_ASR_ZH00003
+    - speechio/zh/test/SPEECHIO_ASR_ZH00004
+    - speechio/zh/test/SPEECHIO_ASR_ZH00005
+    - speechio/zh/test/SPEECHIO_ASR_ZH00006
+    - speechio/zh/test/SPEECHIO_ASR_ZH00007
+    - speechio/zh/test/SPEECHIO_ASR_ZH00008
+    - speechio/zh/test/SPEECHIO_ASR_ZH00009
+    - speechio/zh/test/SPEECHIO_ASR_ZH00010
+    - speechio/zh/test/SPEECHIO_ASR_ZH00011
+    - speechio/zh/test/SPEECHIO_ASR_ZH00012
+    - speechio/zh/test/SPEECHIO_ASR_ZH00013
+    - speechio/zh/test/SPEECHIO_ASR_ZH00014
+    - speechio/zh/test/SPEECHIO_ASR_ZH00015
+    - speechio/zh/test/SPEECHIO_ASR_ZH00016
+    - speechio/zh/test/SPEECHIO_ASR_ZH00017
+    - speechio/zh/test/SPEECHIO_ASR_ZH00018
+    - speechio/zh/test/SPEECHIO_ASR_ZH00019
+    - speechio/zh/test/SPEECHIO_ASR_ZH00020
+    - speechio/zh/test/SPEECHIO_ASR_ZH00021
+    - speechio/zh/test/SPEECHIO_ASR_ZH00022
+    - speechio/zh/test/SPEECHIO_ASR_ZH00023
+    - speechio/zh/test/SPEECHIO_ASR_ZH00024
+    - speechio/zh/test/SPEECHIO_ASR_ZH00025
+    - speechio/zh/test/SPEECHIO_ASR_ZH00026
+    gigaspeechbench-domain:
+    - gigaspeechbench/zh/test/domain/agr
+    - gigaspeechbench/zh/test/domain/ait
+    - gigaspeechbench/zh/test/domain/art
+    - gigaspeechbench/zh/test/domain/bio
+    - gigaspeechbench/zh/test/domain/ecm
+    - gigaspeechbench/zh/test/domain/eng
+    - gigaspeechbench/zh/test/domain/ent
+    - gigaspeechbench/zh/test/domain/fin
+    - gigaspeechbench/zh/test/domain/hum
+    - gigaspeechbench/zh/test/domain/law
+    - gigaspeechbench/zh/test/domain/med
+    - gigaspeechbench/zh/test/domain/mil
+  codeswitch:
+    cs-dialogue:
+    - cs-dialogue/zh/test/segment
+    talcs:
+    - talcs/zh/test
+    ascend:
+    - ascend/zh/test
+  child-senior:
+    childtalk-mandarin:
+    - childtalk/zh/test/short/Mandarin
+    childmandarin:
+    - childmandarin/zh/test
+    seniortalk:
+    - seniortalk/zh/test
+fingerprints:
+  aishell1/zh/test:
+    n: 7176
+    seconds: 36108.919
+    ref_sha256: 11d8246d00d5d84b133e7040c5388c5791b541c96bc7ffd9a61aa780a464a83a
+  aishell4/zh/test:
+    n: 10541
+    seconds: 43565.358
+    ref_sha256: 561bf683b3565be88332e5b5182ff689973750c08abd56a5b07701b84a797129
+  aishell5/zh/test/eval1/far:
+    n: 4052
+    seconds: 11920.56
+    ref_sha256: 6aeff4e82646d92c5289aec125a6a9b56d710251b3d531aa38d068e16758a800
+  aishell5/zh/test/eval1/near:
+    n: 4052
+    seconds: 11920.56
+    ref_sha256: 97d99719918e10294bc7d12f0096e019a813c68915f0ad35908b9e981a15a08d
+  alimeeting/zh/test/far:
+    n: 16358
+    seconds: 44840.78
+    ref_sha256: 2ce1f6a6e8468cfad8f5a44ee0cce106e91006f7896fbe4cc301d1f10edab65c
+  alimeeting/zh/test/near:
+    n: 16358
+    seconds: 44840.78
+    ref_sha256: 2ce1f6a6e8468cfad8f5a44ee0cce106e91006f7896fbe4cc301d1f10edab65c
+  ascend/zh/test:
+    n: 1315
+    seconds: 3302.986
+    ref_sha256: 92dad605b69e13053bd28bbbf79bddf9fc98fd60519dc53d67b9dbe0ca4d1eb1
+  childmandarin/zh/test:
+    n: 4152
+    seconds: 14632.604
+    ref_sha256: 1ab3f67e852db5400c252e66e3e2275de5cbe3ebdc5022aeeb84a63b04fbdb35
+  childtalk/zh/test/short/Mandarin:
+    n: 5977
+    seconds: 20286.481
+    ref_sha256: 80f9034e733b97dddf5db593f3abfd127b07460e1a0bdeee56a8fc0c7eda3c31
+  cs-dialogue/zh/test/segment:
+    n: 6257
+    seconds: 59896.196
+    ref_sha256: 30ae572c0aa6419df0b5a8e8dd2348eb5783797563b34fe1af8019803cc1be7f
+  fleurs/zh/test:
+    n: 945
+    seconds: 11065.18
+    ref_sha256: a58f5ce2d29fbb03d7a0dfc3d598d187e3acb38567c7f77379c58ae32b8a7183
+  gigaspeechbench/zh/test/domain/agr:
+    n: 3342
+    seconds: 24082.107
+    ref_sha256: 2ed56adc328d95fa64a63d9a98d770cb49e52a3486bbc223afe05ccc64343d0b
+  gigaspeechbench/zh/test/domain/ait:
+    n: 5262
+    seconds: 37053.794
+    ref_sha256: e5885d02160b85856f6884520964576c875b03b4c0c0ff818b31fec4de552a92
+  gigaspeechbench/zh/test/domain/art:
+    n: 3682
+    seconds: 35467.029
+    ref_sha256: b44ca33b8077c400ea9276e452f861db4cf6c55b9d2845668cfa799b213916da
+  gigaspeechbench/zh/test/domain/bio:
+    n: 4274
+    seconds: 36802.93
+    ref_sha256: 414c19e15764ba18e8b07a10c18e12bdbb0bbdee9823b7a733c2203202a04eb5
+  gigaspeechbench/zh/test/domain/ecm:
+    n: 5830
+    seconds: 36968.039
+    ref_sha256: 0f13c370097998ad6c67b89747206b5acdc3bc1d565195ce77e9f642afc70972
+  gigaspeechbench/zh/test/domain/eng:
+    n: 4337
+    seconds: 38725.556
+    ref_sha256: 91087415d7a2b2ea37cae142af7de8c5894dfc08d075f25920bdec76115bea01
+  gigaspeechbench/zh/test/domain/ent:
+    n: 4535
+    seconds: 29259.261
+    ref_sha256: 2fddb7f2e17135b472b72c189030e95579cfe75be6ba5d23643b347e0d408da7
+  gigaspeechbench/zh/test/domain/fin:
+    n: 3814
+    seconds: 38270.59
+    ref_sha256: af66abe48456a7be732b60a7bb1c75f96fdab6d4ba55b1a24eec6dd29ce44faf
+  gigaspeechbench/zh/test/domain/hum:
+    n: 3536
+    seconds: 37013.549
+    ref_sha256: e734461cd0e97e8fd8ce2b0fce3d6e803d7fd12d05e44e37951a366681695ded
+  gigaspeechbench/zh/test/domain/law:
+    n: 4411
+    seconds: 36510.773
+    ref_sha256: 85b26162f53cc6b7ce09ccfd61a4f9128e18cb752ba7a4ae26cdd3a4caae05ad
+  gigaspeechbench/zh/test/domain/med:
+    n: 3888
+    seconds: 36427.691
+    ref_sha256: c61fac0d9cbc58ff916526b9cc2c9dbf58f466a1bf3374b43a712b2b17da3a42
+  gigaspeechbench/zh/test/domain/mil:
+    n: 3673
+    seconds: 37169.424
+    ref_sha256: fe819cdc8c9253cab665327a352ad4a7f7b0a5b3273bc83642ed9bdd1e59bef8
+  magicdata-ramc/zh/test/segment:
+    n: 23012
+    seconds: 61398.919
+    ref_sha256: 22883e8431815742ece9b9dcefa0180838503a5245a6658b03e02fd1ce7120f8
+  mandarin-heavy-accent/zh/test:
+    n: 36509
+    seconds: 89780.437
+    ref_sha256: 85865c828e656d9ff5e4a29217dddd305a3e0ad8d8ab457f67c1478015d41432
+  seniortalk/zh/test:
+    n: 6040
+    seconds: 14206.286
+    ref_sha256: a7ba26eb441a68170d0764cce84f93216e9038d1729c3210a93ecf448a33f636
+  speechio/zh/test/SPEECHIO_ASR_ZH00001:
+    n: 5069
+    seconds: 31383.414
+    ref_sha256: 48e43464fe98e26cf1284b04dd6097b3f95e681375734b8dbe8ff8f095cd9b08
+  speechio/zh/test/SPEECHIO_ASR_ZH00002:
+    n: 2993
+    seconds: 9908.399
+    ref_sha256: b84146f605755ae105b672f636de98996a1c0028f37cf5b387c9655935ec17ba
+  speechio/zh/test/SPEECHIO_ASR_ZH00003:
+    n: 1683
+    seconds: 8607.922
+    ref_sha256: b2dc4b33ee98d973e0b52fb0ea181fcedee05ff13c3d699cbb7eab211c102e63
+  speechio/zh/test/SPEECHIO_ASR_ZH00004:
+    n: 1311
+    seconds: 10155.822
+    ref_sha256: 712d72a11bc6236c125d2a4ef3845bd07337e80b6f826c6eba5e94ed21ab1da7
+  speechio/zh/test/SPEECHIO_ASR_ZH00005:
+    n: 3148
+    seconds: 15766.36
+    ref_sha256: fafc34653075a596b3e6fa65c51d25fa071b9e8f71c26b6a66386a5ef76ca71f
+  speechio/zh/test/SPEECHIO_ASR_ZH00006:
+    n: 1561
+    seconds: 5972.198
+    ref_sha256: 2cd765d2d152abc2badb4bd056a16986d77630c2d0da6e2ddc2c6696a0dde488
+  speechio/zh/test/SPEECHIO_ASR_ZH00007:
+    n: 770
+    seconds: 3536.261
+    ref_sha256: a4787c2790e3032a633e264ee457e93117bb32bea89c9bea20dbf21347c3ecec
+  speechio/zh/test/SPEECHIO_ASR_ZH00008:
+    n: 884
+    seconds: 4614.93
+    ref_sha256: ef73a17863d1b2603090276fd0761d5051d2df4ab7937f1b7664e13ae99b212c
+  speechio/zh/test/SPEECHIO_ASR_ZH00009:
+    n: 3466
+    seconds: 16692.274
+    ref_sha256: e6f061f968f1f3aab4a6d47a86424b0e969f93023469f397267a88a8720b5351
+  speechio/zh/test/SPEECHIO_ASR_ZH00010:
+    n: 2251
+    seconds: 15173.802
+    ref_sha256: dc6cfcf89e8b81f50d471cd66e8e2b5262a0be450cd3aba9927ee67da75387e7
+  speechio/zh/test/SPEECHIO_ASR_ZH00011:
+    n: 1053
+    seconds: 12431.961
+    ref_sha256: 3aeceeb875d86e07f16f00f975893ede36566d541c3c375d8e2b167480733be5
+  speechio/zh/test/SPEECHIO_ASR_ZH00012:
+    n: 1170
+    seconds: 12213.167
+    ref_sha256: 6025bbc3d414a72835ce13027abe667d5240acdf07cae4d2ce9cadc541b5a64a
+  speechio/zh/test/SPEECHIO_ASR_ZH00013:
+    n: 1321
+    seconds: 6400.083
+    ref_sha256: 3e3fd636e9f397de77025b94c67449ca08b282d51c8734a1db1734c1098ece86
+  speechio/zh/test/SPEECHIO_ASR_ZH00014:
+    n: 856
+    seconds: 3638.266
+    ref_sha256: 3be68831db71c3e9bc7fc5d33c1e9449feb13cb64ae161e1ed0864169578123d
+  speechio/zh/test/SPEECHIO_ASR_ZH00015:
+    n: 1168
+    seconds: 7731.193
+    ref_sha256: f64794ee77ca97fbfb80d055dc73cb440de2f371ce395522db422d233f4bda98
+  speechio/zh/test/SPEECHIO_ASR_ZH00016:
+    n: 1201
+    seconds: 3645.485
+    ref_sha256: 281325313263c59acb7c9890ca73456880730402dc76ba5e790f2038b07a8eb8
+  speechio/zh/test/SPEECHIO_ASR_ZH00017:
+    n: 1271
+    seconds: 6476.818
+    ref_sha256: 72cf3e8599e3857496807bb9f6b85503a4e677ad5e83d7da3ec7c21a2697c95b
+  speechio/zh/test/SPEECHIO_ASR_ZH00018:
+    n: 899
+    seconds: 3071.671
+    ref_sha256: 2bfbb3e7ebd8e65804b9ba149bc36469589cb08de34d434852117e493737482f
+  speechio/zh/test/SPEECHIO_ASR_ZH00019:
+    n: 615
+    seconds: 2502.896
+    ref_sha256: 42cf5c79a88a6e5bb0f467fc1544d084eb382ea841ecb998acf22bfd73a5291d
+  speechio/zh/test/SPEECHIO_ASR_ZH00020:
+    n: 1590
+    seconds: 7853.365
+    ref_sha256: 18ae9af7e0dd69a6c22fcfe23174de43eea6ae786ee3067e920841e5974d763b
+  speechio/zh/test/SPEECHIO_ASR_ZH00021:
+    n: 1035
+    seconds: 6246.924
+    ref_sha256: 0d3d8d43c0fb4002d41ee974a2b4507380857e5eebcf1d0345f8285e09ac6225
+  speechio/zh/test/SPEECHIO_ASR_ZH00022:
+    n: 1026
+    seconds: 6042.432
+    ref_sha256: e3347e101664f520deddb7a05b366a61c0f9ccbe4acf355c31198432898044c3
+  speechio/zh/test/SPEECHIO_ASR_ZH00023:
+    n: 1528
+    seconds: 7610.444
+    ref_sha256: f5df51e45bc9e00329fb5b180a003b5deb3d4eccbabc47cec3af9f8c7d6acd7b
+  speechio/zh/test/SPEECHIO_ASR_ZH00024:
+    n: 1930
+    seconds: 9541.591
+    ref_sha256: 393361ed2232d66fa1bda35fb5aed9fc697d20b7da838f37f8994c23669039cc
+  speechio/zh/test/SPEECHIO_ASR_ZH00025:
+    n: 1164
+    seconds: 5081.122
+    ref_sha256: 5b2185cbdd0b86f9d40b3b6c83a6e9e727549be26d5896b7575f563c3862dd4f
+  speechio/zh/test/SPEECHIO_ASR_ZH00026:
+    n: 1336
+    seconds: 8737.731
+    ref_sha256: 96c382e422e298cff182a7b61e613f4c82b07af657d275b61f06edde434aeaa5
+  talcs/zh/test:
+    n: 15000
+    seconds: 85041.676
+    ref_sha256: 0238d5a468272b4a102d4e90283c5e512340554d9cb2e9552037e9219cf4b281
+  thchs30/zh/test:
+    n: 2495
+    seconds: 22721.098
+    ref_sha256: 7e2abaa59a8e16efe15546e17d74fb79f26633e0930c0bb001fa3c882535c0f4
+  wenetspeech/zh/test/meeting:
+    n: 8370
+    seconds: 54654.223
+    ref_sha256: 2d950ee32d6dcfc4389b435944567607ed246b42b80ef746403b7567b8d1e3ca
+  wenetspeech/zh/test/net:
+    n: 24774
+    seconds: 83002.35
+    ref_sha256: 8e797a3dac3fefe16f660f8c55fd0d118b21830646147e3b7dcba0ccb5994fbf

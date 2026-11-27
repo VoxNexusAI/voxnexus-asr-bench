@@ -1,0 +1,15 @@
+# pkufool/zipformer-small-streaming, chunk 64 / left 256
+model: xiaomi-zipformer-small-streaming-c64
+adapter: sherpa_onnx
+args:
+  encoder: <path to pkufool/zipformer-small-streaming/encoder-chunk-64-left-256.onnx>
+  decoder: <path to pkufool/zipformer-small-streaming/decoder-chunk-64-left-256.onnx>
+  joiner: <path to pkufool/zipformer-small-streaming/joiner-chunk-64-left-256.onnx>
+  tokens: <path to pkufool/zipformer-small-streaming/data/tokens.txt>
+  mode: streaming
+  tail_pad_s: auto
+chunk_length_s: 30
+batch_size: 64
+langs:
+  en: {}
+  zh: {}

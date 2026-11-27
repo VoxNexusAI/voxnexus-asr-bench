@@ -1,0 +1,10 @@
+# moonshine-ai/moonshine-base-zh
+model: moonshine-base-zh
+adapter: moonshine
+args:
+  model_id: <path to moonshine-ai/moonshine-base-zh>
+  token_limit_per_s: 13
+chunk_length_s: 30
+batch_size: 1
+langs:
+  zh: {}

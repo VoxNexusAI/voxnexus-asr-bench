@@ -1,0 +1,347 @@
+# en (v1): the benchmark definition. Changing any leaf, rule or normalizer means a new version.
+#
+# Scoring: each leaf gets a corpus-level WER (errors / reference tokens). A component is the
+# unweighted mean of its leaves; a group is the unweighted mean of its components; the global score is
+# the unweighted mean of ALL components (not of the groups). Every level is rounded to 2 decimals before
+# it is averaged further, exactly as in the published tables.
+#
+# `fingerprints` (filled by `python -m bench fingerprint`) pins every leaf: number of utterances, total
+# audio seconds and sha256 of the reference texts. `verify` refuses to score data that does not match.
+name: en
+version: v1
+lang: en
+metric: WER
+groups:
+  read:
+    librispeech-clean:
+    - open-asr-leaderboard/en/librispeech/test.clean
+    librispeech-other:
+    - open-asr-leaderboard/en/librispeech/test.other
+    fleurs:
+    - fleurs/en/test
+  conversation:
+    rev16:
+    - rev16/en/test
+    apptek:
+    - apptek-callcenter-dialogues/en/test
+    edacc:
+    - edacc/en/test
+    ami-ihm:
+    - ami/en/test/ihm
+    ami-sdm:
+    - ami/en/test/sdm
+    chime6-close:
+    - chime6/en/test/close
+    mmcsg-close:
+    - mmcsg/en/test/close
+    mmcsg-far:
+    - mmcsg/en/test/far
+  accent:
+    afrispeech-dialog-general:
+    - afrispeech-dialog/en/test/general
+    svarah:
+    - svarah/en/test
+    icnale:
+    - icnale/en/test/CHN
+    - icnale/en/test/ENS
+    - icnale/en/test/HKG
+    - icnale/en/test/IDN
+    - icnale/en/test/JPN
+    - icnale/en/test/KOR
+    - icnale/en/test/PAK
+    - icnale/en/test/PHL
+    - icnale/en/test/SIN
+    - icnale/en/test/THA
+    - icnale/en/test/TWN
+    coraal:
+    - coraal/en/test/atl
+    - coraal/en/test/dca
+    - coraal/en/test/dcb
+    - coraal/en/test/dta
+    - coraal/en/test/les
+    - coraal/en/test/prv
+    - coraal/en/test/roc
+    - coraal/en/test/vld
+    gigaspeechbench-locale:
+    - gigaspeechbench/en/test/locale/chn
+    - gigaspeechbench/en/test/locale/ind
+    - gigaspeechbench/en/test/locale/jpn
+    - gigaspeechbench/en/test/locale/phl
+    - gigaspeechbench/en/test/locale/sct
+    - gigaspeechbench/en/test/locale/sgp
+  domain:
+    earnings21:
+    - asr-leaderboard-longform/en/earnings21
+    nptel:
+    - nptel2020/en/test/pure
+    afrispeech-dialog-medical:
+    - afrispeech-dialog/en/test/medical
+    gigaspeechbench-domain:
+    - gigaspeechbench/en/test/domain/agr
+    - gigaspeechbench/en/test/domain/ait
+    - gigaspeechbench/en/test/domain/art
+    - gigaspeechbench/en/test/domain/bio
+    - gigaspeechbench/en/test/domain/ecm
+    - gigaspeechbench/en/test/domain/eng
+    - gigaspeechbench/en/test/domain/ent
+    - gigaspeechbench/en/test/domain/fin
+    - gigaspeechbench/en/test/domain/hum
+    - gigaspeechbench/en/test/domain/law
+    - gigaspeechbench/en/test/domain/med
+    - gigaspeechbench/en/test/domain/mil
+  leaderboard:
+    ami-cleaned:
+    - open-asr-leaderboard/en/ami_cleaned/test
+    earnings22-cleaned-aa:
+    - earnings22-cleaned-aa/en/test
+    gigaspeech-cleaned:
+    - open-asr-leaderboard/en/gigaspeech_cleaned/test
+    spgispeech:
+    - open-asr-leaderboard/en/spgispeech/test
+    monsoonasr-en-in:
+    - monsoonasr/en/test
+    voxpopuli-cleaned-aa:
+    - open-asr-leaderboard/en/voxpopuli_cleaned_aa/test
+    urgent2024-noisy:
+    - urgent2024/en/test/noisy
+fingerprints:
+  afrispeech-dialog/en/test/general:
+    n: 29
+    seconds: 17744.727
+    ref_sha256: 290ee8b4d6376c1b57d6e28ee63aa74c4027bae7ee000581a51551206bd55bff
+  afrispeech-dialog/en/test/medical:
+    n: 20
+    seconds: 7469.029
+    ref_sha256: d8e3475e957f6f325dfbda433e5ad2d99204eb7642125c991d53192152df491d
+  ami/en/test/ihm:
+    n: 12620
+    seconds: 31251.511
+    ref_sha256: 72e6ce7a77ed38607ae6ac5e1bd3213844ca1d057af1910eb35e6392a3822a79
+  ami/en/test/sdm:
+    n: 12620
+    seconds: 31251.511
+    ref_sha256: 72e6ce7a77ed38607ae6ac5e1bd3213844ca1d057af1910eb35e6392a3822a79
+  apptek-callcenter-dialogues/en/test:
+    n: 873
+    seconds: 543839.235
+    ref_sha256: b65dffe3687a005fb9ace43f3f2dcd5e2b528b3e4e66d3c57d81d67f03ef3c27
+  asr-leaderboard-longform/en/earnings21:
+    n: 44
+    seconds: 141345.853
+    ref_sha256: b389952e7d229848fb56868c0ce6984a57b3ce041a8f08763e354391f56a329d
+  chime6/en/test/close:
+    n: 9900
+    seconds: 19226.67
+    ref_sha256: 0aad6e8d1dc300fb9d6e7c8cf21b8354ee7009d428760d0282a9c9bebe0f9259
+  coraal/en/test/atl:
+    n: 14
+    seconds: 31034.3
+    ref_sha256: 0cb798e720bbf6ebea3f432d0ac0b3ccad838d69955ade663ed8cd4ca36dddbb
+  coraal/en/test/dca:
+    n: 74
+    seconds: 122551.592
+    ref_sha256: 85bc5c174069e0063e1f698ee622608f24dd3cdd19b74f334ec3aa865ba49046
+  coraal/en/test/dcb:
+    n: 63
+    seconds: 165812.841
+    ref_sha256: 4c5119fec7714b4262016c4acfdd24ae6a1a3851cf9f96ebfe1efd767e93a6da
+  coraal/en/test/dta:
+    n: 40
+    seconds: 90518.851
+    ref_sha256: c61f2bacdc2d84457c6983a81f79b5a5f5bfb15bf0cd9c3f48ebfface3ba119b
+  coraal/en/test/les:
+    n: 15
+    seconds: 30397.601
+    ref_sha256: eb58be405ec2cb8167ceb4778ada59e406e4ddfb5b6aec6a73b1f27ef79f6bcd
+  coraal/en/test/prv:
+    n: 32
+    seconds: 50258.601
+    ref_sha256: 2312201b3097cb572b6e930557730c331f36688223cdd72f5a46fa8590c733c8
+  coraal/en/test/roc:
+    n: 19
+    seconds: 47469.6
+    ref_sha256: dab5d103c45193c1fc1ac8b50660c1745c568aabf36b811e1775f90e45636038
+  coraal/en/test/vld:
+    n: 14
+    seconds: 41338.18
+    ref_sha256: 93e6a5e5ce683e3802e9efe95d1366177c48cc8a10b50732e074ecff52b010c8
+  earnings22-cleaned-aa/en/test:
+    n: 6
+    seconds: 6900.938
+    ref_sha256: 5abfb6ad26bc82c7265fc816f559bf219f420818baa8898450da4216cb016115
+  edacc/en/test:
+    n: 40
+    seconds: 63080.558
+    ref_sha256: 57df2b5df484ad6c29842ae7fcf18c8d8ffa3b24cb5308ddb4d712d5a3f300af
+  fleurs/en/test:
+    n: 647
+    seconds: 6387.9
+    ref_sha256: 84f7e9f5dc85793ee0a2ca20087f80c30142df5d6589888773928e99231d54f9
+  gigaspeechbench/en/test/domain/agr:
+    n: 6469
+    seconds: 37074.363
+    ref_sha256: e4ea1b80c0890ad7387d7479809d9fa15ba846d21dfed23bab7db364ab9838c9
+  gigaspeechbench/en/test/domain/ait:
+    n: 5356
+    seconds: 37607.13
+    ref_sha256: 6e2c515db07501ca78f79f122806e942da531080ab4cfe9c314e0891ff207936
+  gigaspeechbench/en/test/domain/art:
+    n: 5650
+    seconds: 36387.916
+    ref_sha256: 3f07a46b20b3175d453b61f169852c52d9f30d95a808e551e8f223e091d294ac
+  gigaspeechbench/en/test/domain/bio:
+    n: 5285
+    seconds: 37813.118
+    ref_sha256: 526a746b3dc868fb338e473cb782d5f77e080e9f31b3fc646710e3cec27fd1f6
+  gigaspeechbench/en/test/domain/ecm:
+    n: 5609
+    seconds: 38035.007
+    ref_sha256: 9b37c1054f0afff86f5644c31552877291502089b89c37f6b30fe8e75c3291a9
+  gigaspeechbench/en/test/domain/eng:
+    n: 6640
+    seconds: 41750.939
+    ref_sha256: 7ca7a8bb509c3710db83b23650f0d93112c74c51be85e588065c8e7150816f26
+  gigaspeechbench/en/test/domain/ent:
+    n: 8121
+    seconds: 36245.488
+    ref_sha256: 9aee3c7ded0a100feab36f7eb3d1bab68562ab3c0665696bc987cbe79b560c3c
+  gigaspeechbench/en/test/domain/fin:
+    n: 5846
+    seconds: 41065.548
+    ref_sha256: 240d360f29fd272a0113a06722f234a8ba9f2eee617920e8c43d3252e7b06a91
+  gigaspeechbench/en/test/domain/hum:
+    n: 4946
+    seconds: 36082.569
+    ref_sha256: f9eab2f33938a069700eadd5c86124524a006e547c8aa780737872122e9ee180
+  gigaspeechbench/en/test/domain/law:
+    n: 7163
+    seconds: 37111.587
+    ref_sha256: 52a6e4b567eb9ac7291d156b2b470abeee9fccd67d7e8d278835e3dd5ad46ff2
+  gigaspeechbench/en/test/domain/med:
+    n: 5159
+    seconds: 37106.308
+    ref_sha256: 134a23e1325caf34b518415a92ef303fb6a2fb00c89995a349858a27ba8783e7
+  gigaspeechbench/en/test/domain/mil:
+    n: 5212
+    seconds: 40325.082
+    ref_sha256: 2c0c08419e1d0b5e541ef3ccd7aff339d365412643fd959f21c3dbf1394d22d7
+  gigaspeechbench/en/test/locale/chn:
+    n: 6241
+    seconds: 33910.818
+    ref_sha256: 215d2183e0ffce6a7b85fdbb2112164612ae2c4e4f7f8a67e1ab68c7d2a823d2
+  gigaspeechbench/en/test/locale/ind:
+    n: 5467
+    seconds: 39868.669
+    ref_sha256: 5d7af5b0ca0e06ee69a32a8a83c6d22a659111f19bc46140bfd19f556dd3e4c4
+  gigaspeechbench/en/test/locale/jpn:
+    n: 9109
+    seconds: 35034.826
+    ref_sha256: 4ec8617c0950d278323574d6fe470d19d072fc04a6d8972550116704e6b86f32
+  gigaspeechbench/en/test/locale/phl:
+    n: 8190
+    seconds: 38533.698
+    ref_sha256: 72cd446f21658d01015128d5093ea959629ace65ec6bc2be184872d29d30235c
+  gigaspeechbench/en/test/locale/sct:
+    n: 12343
+    seconds: 40222.935
+    ref_sha256: 5ba415c8ca3f5027d073e58685641ae933b6741b4bbaaa74443e5f4fe008fd6f
+  gigaspeechbench/en/test/locale/sgp:
+    n: 9020
+    seconds: 38525.345
+    ref_sha256: 3295d600d3a2b200a878b7e1fab7624361f4d28f94f2deaed7cc75f5d4d567b2
+  icnale/en/test/CHN:
+    n: 600
+    seconds: 35936.572
+    ref_sha256: e5e9a55e35403d5fedf47147e0df8508451e90a053295da201e72d89afdbb193
+  icnale/en/test/ENS:
+    n: 600
+    seconds: 35951.813
+    ref_sha256: 160620a59fb751bdc69f1c7402a56ec88e64b1b327ef5b2609766832a401e793
+  icnale/en/test/HKG:
+    n: 200
+    seconds: 11985.527
+    ref_sha256: 54e8c08dd16c43bc4e656711917dd4057049adb5ed867f990042238d957fb22b
+  icnale/en/test/IDN:
+    n: 400
+    seconds: 23970.842
+    ref_sha256: a0b9918fdd48e8640b28470518c0f728e507aff813346c342a2826eda91e2c45
+  icnale/en/test/JPN:
+    n: 599
+    seconds: 36171.514
+    ref_sha256: 9a0d015ff26b5a46119ed3f058b0e7e995e7c99c7f0d072ce796196c62409490
+  icnale/en/test/KOR:
+    n: 400
+    seconds: 23964.848
+    ref_sha256: b67a9c8a9096533a0c34d3deea9fb5933be8ffd9611ada7b092f8aa43b12783f
+  icnale/en/test/PAK:
+    n: 400
+    seconds: 24035.478
+    ref_sha256: a4e0d1f1ce87e466d74d6fb2b55997c9bf295b2f6e81a1db7dc7ea52b6e46590
+  icnale/en/test/PHL:
+    n: 400
+    seconds: 23969.45
+    ref_sha256: 4efb3e4b2d6a231d131e0e4e1ec9e756fc63942350235131ad51fc6a2c54238a
+  icnale/en/test/SIN:
+    n: 200
+    seconds: 11984.913
+    ref_sha256: 6be7f3e99986728f4088d46de62e6ca0023e075beeea39f7d2c6fa750e490c0d
+  icnale/en/test/THA:
+    n: 200
+    seconds: 11950.98
+    ref_sha256: 58f7351cb98146c993d87c919b09ae04eb0505062483f18421b3debbfd957357
+  icnale/en/test/TWN:
+    n: 400
+    seconds: 23971.023
+    ref_sha256: 786327229a55faaf00e51fd2eb9d32841b7b74d5558f141585802ebda50dd475
+  mmcsg/en/test/close:
+    n: 3398
+    seconds: 18617.486
+    ref_sha256: 095bfbb4c91ae11bf75c538d4a685c1d61e5163a97db62713f6bedf3764ea04e
+  mmcsg/en/test/far:
+    n: 3264
+    seconds: 16414.203
+    ref_sha256: bd69b21dfe2605a076986c5b2b0203a24476da791a169ca9fa1b0c16b7b551fb
+  monsoonasr/en/test:
+    n: 2102
+    seconds: 20247.607
+    ref_sha256: a6d121d79393aefde50492b226d0c0aa7ea1570fadb2b40409171fb6cce22af9
+  nptel2020/en/test/pure:
+    n: 998
+    seconds: 7808.37
+    ref_sha256: 90220b993da675ea28080a29a2462f8b5629fc55a32199e88cdd60baccb3b0bd
+  open-asr-leaderboard/en/ami_cleaned/test:
+    n: 7805
+    seconds: 28856.7
+    ref_sha256: 78132f8ed36f36ea721bafe959ac8b536e080383c0378618581818e78165be31
+  open-asr-leaderboard/en/gigaspeech_cleaned/test:
+    n: 18768
+    seconds: 126528.787
+    ref_sha256: 8665e81b86a2a0b0632f9202078a67fd3c19d7ba102e18393cd9cd1e26094680
+  open-asr-leaderboard/en/librispeech/test.clean:
+    n: 2620
+    seconds: 19452.481
+    ref_sha256: 7c20263de7abf8c335357c23d712744d6ce8a5f309d9823b578fc11825025a52
+  open-asr-leaderboard/en/librispeech/test.other:
+    n: 2939
+    seconds: 19229.57
+    ref_sha256: 034418a96b6aefb6760c43f90486d99712deb32839e287349b78d2c23a17fe38
+  open-asr-leaderboard/en/spgispeech/test:
+    n: 39341
+    seconds: 360007.499
+    ref_sha256: 3c3545e8d86738c52a9b8d93958ab96d2e761973c9b5d7ab569e9482f304675f
+  open-asr-leaderboard/en/voxpopuli_cleaned_aa/test:
+    n: 628
+    seconds: 7122.378
+    ref_sha256: 3201d12a4e4a7d148b075f98bf93ef51fb56ce56b3c2f7e3b2c00b92eb94c20c
+  rev16/en/test:
+    n: 16
+    seconds: 58180.063
+    ref_sha256: 1b1fca80a426f202610272b6515691f105784dd225df39ef99ffaa2320c34293
+  svarah/en/test:
+    n: 6656
+    seconds: 34611.998
+    ref_sha256: 6c590b75de5a72576d0d209a8786624354bd0f0709999800f233145af912a7eb
+  urgent2024/en/test/noisy:
+    n: 1000
+    seconds: 6928.642
+    ref_sha256: b699071d9a04df3d0c3cd66407d1e57b9b2f95a473f4d20f317ab18074f38166

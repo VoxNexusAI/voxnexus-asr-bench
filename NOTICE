@@ -1,0 +1,20 @@
+voxnexus-asr-bench
+Copyright 2026 The voxnexus-asr-bench Authors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes third-party software, each under its own license; the full license texts are next to
+the code:
+
+* bench/langs/vendor/whisper_en/
+  English text normalizer from huggingface/open_asr_leaderboard (`normalizer/`), Apache License 2.0,
+  Copyright 2022 The OpenAI team and The HuggingFace Team (LICENSE). Most of it is taken from openai/whisper,
+  MIT License, Copyright (c) 2022 OpenAI (LICENSE.openai-whisper). Copied unmodified.
+
+* bench/langs/vendor/funasr/
+  Chinese / mixed Chinese-English text normalization from QwenAudio/Fun-ASR (`tools/`), Apache License 2.0
+  (LICENSE). cn_tn.py: Zhiyang Zhou, Jiayu Du; format5res.py: Mengze Chen. cn_tn.py and format5res.py are
+  copied unmodified; whisper_mix_normalize.py is modified (the changes are listed at the top of that file).
+
+No audio or reference text of any corpus is included. Each corpus is used under its own license and has to be
+obtained from its publisher; see the docstring of corpora/<corpus>/prepare.py.

@@ -1,0 +1,12 @@
+# nvidia/parakeet-tdt_ctc-110m (.nemo); hybrid TDT/CTC, TDT head (as NVIDIA reports)
+model: parakeet-tdt_ctc-110m
+adapter: nemo
+args:
+  model_path: <path to nvidia/parakeet-tdt_ctc-110m/parakeet-tdt_ctc-110m.nemo>
+  batch_size: 16
+  decoder_type: rnnt
+  dtype: bf16
+chunk_length_s: 30
+batch_size: 16
+langs:
+  en: {}

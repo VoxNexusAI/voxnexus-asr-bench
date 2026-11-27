@@ -1,0 +1,13 @@
+# csukuangfj/sherpa-onnx-streaming-zipformer-small-ctc-zh-2025-04-01 (greedy CTC)
+model: sherpa-zipformer-small-ctc-zh-streaming
+adapter: sherpa_onnx
+args:
+  model: <path to csukuangfj/sherpa-onnx-streaming-zipformer-small-ctc-zh-2025-04-01/model.onnx>
+  model_type: zipformer2_ctc
+  tokens: <path to csukuangfj/sherpa-onnx-streaming-zipformer-small-ctc-zh-2025-04-01/tokens.txt>
+  mode: streaming
+  tail_pad_s: auto
+chunk_length_s: 30
+batch_size: 64
+langs:
+  zh: {}

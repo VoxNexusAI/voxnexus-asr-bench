@@ -1,0 +1,10 @@
+# FunAudioLLM/SenseVoiceSmall; ITN off, language forced
+model: sensevoice-small
+adapter: funasr
+args:
+  model_dir: <path to FunAudioLLM/SenseVoiceSmall>
+chunk_length_s: 20
+batch_size: 16
+langs:
+  en: {}
+  zh: {}

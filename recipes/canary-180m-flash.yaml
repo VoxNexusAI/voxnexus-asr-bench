@@ -1,0 +1,13 @@
+# nvidia/canary-180m-flash (.nemo)
+#
+# fp32, not bf16: in bf16 the model sometimes falls into a "no no no ..." repetition loop on a 30 s chunk,
+# and whether it does depends on which other chunks share the batch. On AfriSpeech-Dialog medical this moved
+# the leaf between 16.29 and 19.29 WER across runs that differ only in batching; in fp32 two batch sizes give
+# 19.17 / 19.16 (the loop happens every time, on the same two conversations).
+model: canary-180m-flash
+adapter: nemo
+args: {model_path: <path to canary-180m-flash.nemo>, batch_size: 16, canary_pnc: "no", dtype: fp32}
+chunk_length_s: 30
+batch_size: 16
+langs:
+  en: {}
