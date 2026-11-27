@@ -1,6 +1,7 @@
 """ChildMandarin test -> leaf `childmandarin/zh/test`.
 
-Source: Hugging Face `BAAI/ChildMandarin` (gated: accept the agreement first), file `new_data/test.tar`.
+Source: Hugging Face `BAAI/ChildMandarin` at revision 67a5579247989e071911b2e8d72952c2afd43ca3 (gated: accept the agreement
+first), file `new_data/test.tar`.
 Inside, every utterance is `test/<speaker>/<id>.{wav,json}`.
 License: CC BY-NC-SA 4.0 (dataset card; non-commercial).
 

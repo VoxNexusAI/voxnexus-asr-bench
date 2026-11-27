@@ -1,5 +1,6 @@
 # pkufool/zipformer-small-streaming, chunk 64 / left 256
 model: xiaomi-zipformer-small-streaming-c64
+source: {hf: pkufool/zipformer-small-streaming, revision: bd3eaf0a8d400d869fab7b600bc4c626a6bebf56}   # the files the reference results were produced with
 adapter: sherpa_onnx
 args:
   encoder: <path to pkufool/zipformer-small-streaming/encoder-chunk-64-left-256.onnx>

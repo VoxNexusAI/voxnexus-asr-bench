@@ -1,5 +1,6 @@
 # funasr/paraformer-zh on Hugging Face (Paraformer-large)
 model: paraformer-zh
+source: {hf: funasr/paraformer-zh, revision: d7811ee3ac581fbcfdeb37c98c6ba674028433dc}   # the files the reference results were produced with
 adapter: funasr
 args: {model_dir: <path to paraformer-zh>}
 chunk_length_s: 20          # scanned 15/20/30 s on long-form zh sets: 20 is best

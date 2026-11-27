@@ -1,6 +1,7 @@
 """Svarah -> leaf `svarah/en/test`.
 
-Source: Hugging Face `ai4bharat/Svarah` (CC BY 4.0), files `data/test-0000{0,1,2}-of-00003.parquet`; Indian-accented
+Source: Hugging Face `ai4bharat/Svarah` at revision ebbf7777fe771490696a3f7b007097606fa8c924 (CC BY 4.0; gated: accept the
+conditions on the dataset page first), files `data/test-0000{0,1,2}-of-00003.parquet`; Indian-accented
 English (read and spontaneous) from 117 speakers across 65 districts.
 
 Rules:

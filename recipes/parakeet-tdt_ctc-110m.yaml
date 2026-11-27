@@ -1,5 +1,6 @@
 # nvidia/parakeet-tdt_ctc-110m (.nemo); hybrid TDT/CTC, TDT head (as NVIDIA reports)
 model: parakeet-tdt_ctc-110m
+source: {hf: nvidia/parakeet-tdt_ctc-110m, revision: 431a349f3051ab85c22b9b7a2741b5fe77065665}   # the files the reference results were produced with
 adapter: nemo
 args:
   model_path: <path to nvidia/parakeet-tdt_ctc-110m/parakeet-tdt_ctc-110m.nemo>

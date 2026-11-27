@@ -1,6 +1,6 @@
 """Rev16 -> leaf `rev16/en/test` (16 whole podcast episodes, long-form).
 
-Source: Hugging Face `distil-whisper/rev16`, config `whisper_subset` (the 16 episodes the Whisper paper and the
+Source: Hugging Face `distil-whisper/rev16` at revision 3ebfc17809744754150a9ddda8f97044b133afd4, config `whisper_subset` (the 16 episodes the Whisper paper and the
 Open ASR Leaderboard use; not `full` with 30), files `whisper_subset/test-0000{0,1}-of-00002-*.parquet`.
 License: none stated on the Hugging Face dataset card (podcast audio and transcripts from Rev); use for evaluation only.
 

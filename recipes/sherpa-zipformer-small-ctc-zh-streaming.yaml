@@ -1,5 +1,6 @@
 # csukuangfj/sherpa-onnx-streaming-zipformer-small-ctc-zh-2025-04-01 (greedy CTC)
 model: sherpa-zipformer-small-ctc-zh-streaming
+source: {hf: csukuangfj/sherpa-onnx-streaming-zipformer-small-ctc-zh-2025-04-01, revision: ce6c0e7342259a17015a318dee3bf4b525b4ef48}   # the files the reference results were produced with
 adapter: sherpa_onnx
 args:
   model: <path to csukuangfj/sherpa-onnx-streaming-zipformer-small-ctc-zh-2025-04-01/model.onnx>

@@ -1,5 +1,6 @@
 # openai/whisper-small.en
 model: whisper-small.en
+source: {hf: openai/whisper-small.en, revision: e8727524f962ee844a7319d92be39ac1bd25655a}   # the files the reference results were produced with
 adapter: whisper
 args: {model_id: <path or HF id of openai/whisper-small.en>, dtype: fp16}
 chunk_length_s: 30          # Whisper's window

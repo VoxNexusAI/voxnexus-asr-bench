@@ -1,5 +1,6 @@
 # csukuangfj/sherpa-onnx-paraformer-zh-small-2024-03-09 (only published as int8)
 model: paraformer-zh-small-int8
+source: {hf: csukuangfj/sherpa-onnx-paraformer-zh-small-2024-03-09, revision: 63ddc3cd0f2810b68289a7b3876e62ef5d53d6df}   # the files the reference results were produced with
 adapter: sherpa_onnx
 args:
   model: <path to csukuangfj/sherpa-onnx-paraformer-zh-small-2024-03-09/model.int8.onnx>
