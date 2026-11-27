@@ -15,7 +15,8 @@ class Benchmark:
     lang: str
     metric: str
     groups: dict            # group -> component -> [leaf id]
-    fingerprints: dict      # leaf id -> {"n": int, "seconds": float, "ref_sha256": str}
+    fingerprints: dict      # leaf id -> {"n": int, "seconds": float, "ref_sha256": str, "audio_sha256": str}
+    audio_tool_dependent: tuple = ()    # leaf prefixes whose audio may differ by a few samples between library versions
 
     @property
     def components(self) -> dict:
@@ -33,7 +34,8 @@ def _path(name_or_path: str) -> str:
 def load(name_or_path: str) -> Benchmark:
     path = _path(name_or_path)
     d = yaml.safe_load(open(path, encoding="utf-8"))
-    b = Benchmark(d["name"], d["version"], d["lang"], d["metric"], d["groups"], d.get("fingerprints") or {})
+    b = Benchmark(d["name"], d["version"], d["lang"], d["metric"], d["groups"], d.get("fingerprints") or {},
+                  tuple(d.get("audio_tool_dependent") or ()))
     seen = set()
     for x in b.leaves:
         assert x not in seen, f"{b.name}: leaf {x} listed twice"
@@ -50,7 +52,11 @@ def write_fingerprints(name_or_path: str, new: dict) -> None:
     unknown = set(new) - {x for g in d["groups"].values() for v in g.values() for x in v}
     if unknown:
         raise ValueError(f"not leaves of {d['name']}: {sorted(unknown)}")
-    fp = dict(d.get("fingerprints") or {}); fp.update(new)
+    fp = dict(d.get("fingerprints") or {})
+    for leaf, v in new.items():
+        old = fp.get(leaf) or {}
+        keep = "audio_sha256" not in v and "audio_sha256" in old and all(old.get(k) == v.get(k) for k in ("n", "seconds", "ref_sha256"))
+        fp[leaf] = {**v, "audio_sha256": old["audio_sha256"]} if keep else dict(v)   # stale audio pins are dropped
     d["fingerprints"] = {k: fp[k] for k in sorted(fp)}
     with open(path, "w", encoding="utf-8") as f:
         f.write(head)

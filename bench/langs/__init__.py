@@ -28,6 +28,8 @@ def get(code: str) -> Lang:
         try:
             mod = importlib.import_module(f"bench.langs.{code}")
         except ModuleNotFoundError as e:
-            raise ValueError(f"no language plugin for {code!r} (expected bench/langs/{code}.py)") from e
+            if e.name != f"bench.langs.{code}":     # the plugin exists but one of its dependencies is missing
+                raise
+            raise ValueError(f"no language plugin for {code!r} (expected bench/langs/{code}.py)") from None
         _CACHE[code] = mod.LANG
     return _CACHE[code]

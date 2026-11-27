@@ -10,9 +10,13 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("verify", help="check prepared data against the benchmark fingerprints")
     p.add_argument("--benchmark", required=True); p.add_argument("--data", required=True)
+    p.add_argument("--audio", action="store_true", help="also decode all audio and compare the samples (slow)")
+    p.add_argument("--workers", type=int, default=8, help="processes for --audio")
     p = sub.add_parser("fingerprint", help="print fingerprints of prepared leaves (maintainers)")
     p.add_argument("--benchmark", required=True); p.add_argument("--data", required=True)
     p.add_argument("--leaves", nargs="*")
+    p.add_argument("--audio", action="store_true", help="also compute audio_sha256 (decodes all audio)")
+    p.add_argument("--workers", type=int, default=8, help="processes for --audio")
     p.add_argument("--write", action="store_true", help="store the fingerprints in the benchmark yaml")
     p = sub.add_parser("run", help="run a model recipe over a benchmark")
     p.add_argument("--recipe", required=True); p.add_argument("--benchmark", required=True)
@@ -28,7 +32,9 @@ def main(argv=None):
 
     if a.cmd == "verify":
         from bench import benchmark, data
-        problems = data.verify(benchmark.load(a.benchmark), a.data)
+        problems, warnings = data.verify(benchmark.load(a.benchmark), a.data, a.audio, a.workers)
+        for x in warnings:
+            print("~~", x)
         for x in problems:
             print("!!", x)
         print("OK" if not problems else f"{len(problems)} problem(s)")
@@ -40,9 +46,16 @@ def main(argv=None):
         for leaf in a.leaves or b.leaves:
             try:
                 got[leaf] = data.fingerprint(data.read_manifest(a.data, leaf))
-                print(json.dumps({leaf: got[leaf]}))
             except FileNotFoundError as e:
                 print("!!", e, file=sys.stderr)
+        if a.audio:
+            for leaf, h in data.audio_fingerprints(a.data, list(got), a.workers).items():
+                if isinstance(h, Exception):
+                    print("!!", leaf, h, file=sys.stderr); got.pop(leaf)
+                else:
+                    got[leaf]["audio_sha256"] = h
+        for leaf, fp in got.items():
+            print(json.dumps({leaf: fp}))
         if a.write and got:
             benchmark.write_fingerprints(a.benchmark, got)
         return 0

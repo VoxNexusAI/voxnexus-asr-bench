@@ -4,10 +4,17 @@ Output per leaf: ``<out>/<leaf>/pred.<i>-of-<N>.jsonl`` with ``{"id", "pred", "d
 utterance (``pred`` is the raw model output; normalization happens only at scoring time, so a new
 normalizer never needs a re-run). Shards are interleaved over duration-sorted utterances, so each shard
 gets a similar amount of audio. A finished shard file is never recomputed (delete it to redo).
+
+Provenance: ``<out>/recipe.<lang>.json`` pins the resolved recipe (a later process with different settings is
+refused), and every process adds ``<out>/env/<lang>.shard<i>-of-<N>.<time>.json`` (Python, package versions,
+repository commit, GPUs). ``score`` copies both into the report.
 """
 import importlib
 import json
 import os
+import platform
+import shutil
+import subprocess
 import time
 
 import yaml
@@ -90,12 +97,90 @@ def run_leaf(adapter, recipe, root, leaf, lang, out_dir, shard, n_shards):
     print(f"[run] {leaf} shard {shard}/{n_shards}: {len(rows)} utts, {audio / 3600:.2f} h, RTFx {audio / max(wall, 1e-9):.0f}", flush=True)
 
 
+#: Packages whose version can change the transcripts; the installed ones are recorded with every run.
+PACKAGES = ("numpy", "soundfile", "torch", "torchaudio", "transformers", "nemo_toolkit", "funasr", "sherpa-onnx",
+            "onnxruntime", "onnxruntime-gpu", "kaldialign", "rapidfuzz", "zhconv", "regex")
+
+
+def environment() -> dict:
+    """Where and with what a run was made: Python, installed package versions, repository commit, GPUs."""
+    from importlib import metadata
+    pk = {}
+    for name in PACKAGES:
+        try:
+            pk[name] = metadata.version(name)
+        except metadata.PackageNotFoundError:
+            pass
+
+    def cmd(*args):
+        try:
+            r = subprocess.run(args, capture_output=True, text=True, timeout=20)
+            return r.stdout.strip() if r.returncode == 0 else None
+        except (OSError, subprocess.TimeoutExpired):
+            return None
+    git = shutil.which("git")
+    commit = cmd(git, "-C", benchmark.ROOT, "rev-parse", "HEAD") if git else None
+    dirty = bool(cmd(git, "-C", benchmark.ROOT, "status", "--porcelain")) if commit else None
+    if commit is None:                      # no usable git (e.g. inside a container): read .git directly
+        commit = _read_git_head(os.path.join(benchmark.ROOT, ".git"))
+    smi = shutil.which("nvidia-smi")
+    gpus = cmd(smi, "--query-gpu=name,driver_version", "--format=csv,noheader") if smi else None
+    return {"time": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "python": platform.python_version(), "platform": platform.platform(),
+            "packages": pk, "git_commit": commit, "git_dirty": dirty, "gpus": gpus.splitlines() if gpus else [],
+            "CUDA_VISIBLE_DEVICES": os.environ.get("CUDA_VISIBLE_DEVICES")}
+
+
+def _read_git_head(git_dir):
+    try:
+        head = open(os.path.join(git_dir, "HEAD")).read().strip()
+        if not head.startswith("ref: "):
+            return head
+        ref = head[5:]
+        p = os.path.join(git_dir, ref)
+        if os.path.exists(p):
+            return open(p).read().strip()
+        for line in open(os.path.join(git_dir, "packed-refs")):
+            if line.strip().endswith(" " + ref):
+                return line.split()[0]
+    except OSError:
+        pass
+    return None
+
+
+def _pin_recipe(out_dir, lang, record):
+    """The first process writes ``recipe.<lang>.json``; every later one (other shards, resumed runs) must resolve to
+    the same recipe, otherwise predictions made with different settings would end up in one directory."""
+    path = os.path.join(out_dir, f"recipe.{lang}.json")
+    if not os.path.exists(path):
+        tmp = f"{path}.{os.getpid()}.part"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(record, f, ensure_ascii=False, indent=2)
+        try:
+            os.link(tmp, path)              # atomic: exactly one concurrent process creates it
+        except FileExistsError:
+            pass
+        except OSError:                     # file system without hard links
+            if not os.path.exists(path):
+                os.replace(tmp, path)
+        if os.path.exists(tmp):
+            os.remove(tmp)
+    with open(path, encoding="utf-8") as f:
+        have = json.load(f)
+    if have["resolved"] != record["resolved"] or have["benchmark"] != record["benchmark"]:
+        raise RuntimeError(f"{out_dir} holds predictions made with a different recipe or benchmark ({path}); "
+                           "use a new --out directory, or delete the old one to start over")
+
+
 def run(recipe_path, bench_name, root, out_dir, shard=0, n_shards=1, leaves=None):
     bench = benchmark.load(bench_name)
     recipe = load_recipe(recipe_path, bench.lang)
-    adapter = load_adapter(recipe["adapter"], recipe["args"])
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, f"recipe.{bench.lang}.json"), "w") as f:
-        json.dump({"recipe": recipe_path, "resolved": recipe, "benchmark": bench.name}, f, ensure_ascii=False, indent=2)
+    # JSON round trip, so that the comparison with an existing file sees the same types (tuples -> lists, ...)
+    record = json.loads(json.dumps({"recipe": recipe_path, "resolved": recipe, "benchmark": bench.name}, ensure_ascii=False))
+    _pin_recipe(out_dir, bench.lang, record)
+    env_dir = os.path.join(out_dir, "env"); os.makedirs(env_dir, exist_ok=True)
+    with open(os.path.join(env_dir, f"{bench.lang}.shard{shard}-of-{n_shards}.{int(time.time())}.json"), "w") as f:
+        json.dump(environment(), f, ensure_ascii=False, indent=2)
+    adapter = load_adapter(recipe["adapter"], recipe["args"])
     for leaf in leaves or bench.leaves:
         run_leaf(adapter, recipe, root, leaf, bench.lang, out_dir, shard, n_shards)

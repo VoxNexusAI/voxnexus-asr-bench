@@ -6,11 +6,26 @@
 # it is averaged further, exactly as in the published tables.
 #
 # `fingerprints` (filled by `python -m bench fingerprint`) pins every leaf: number of utterances, total
-# audio seconds and sha256 of the reference texts. `verify` refuses to score data that does not match.
+# audio seconds and sha256 of the reference texts, plus `audio_sha256` over the decoded samples (checked by
+# `verify --audio`). `verify` refuses to score data that does not match.
+#
+# `audio_tool_dependent`: corpora whose prepare.py resamples or decodes with a library whose output can change by
+# a few samples between versions (scipy resample_poly, soxr, ffmpeg, libsndfile MP3). An audio mismatch there is
+# reported as a warning, not an error. The pinned values come from data built with scipy 1.17.1, numpy 2.4.6,
+# soxr 1.1.0, libsndfile 1.2.2 and ffmpeg 7.0.2.
 name: en
 version: v1
 lang: en
 metric: WER
+audio_tool_dependent:
+- afrispeech-dialog/
+- coraal/
+- edacc/
+- icnale/
+- mmcsg/
+- monsoonasr/
+- rev16/
+- urgent2024/
 groups:
   read:
     librispeech-clean:
@@ -109,239 +124,299 @@ fingerprints:
     n: 29
     seconds: 17744.727
     ref_sha256: 290ee8b4d6376c1b57d6e28ee63aa74c4027bae7ee000581a51551206bd55bff
+    audio_sha256: ec34357e2ba29e963a97f1ea8ea573e402fd3d140e657776926e22c24c10cdad
   afrispeech-dialog/en/test/medical:
     n: 20
     seconds: 7469.029
     ref_sha256: d8e3475e957f6f325dfbda433e5ad2d99204eb7642125c991d53192152df491d
+    audio_sha256: 9a441e8e23f063b2d98633f75dd6b233fb7646263c1d883b543fa47195085d49
   ami/en/test/ihm:
     n: 12620
     seconds: 31251.511
     ref_sha256: 72e6ce7a77ed38607ae6ac5e1bd3213844ca1d057af1910eb35e6392a3822a79
+    audio_sha256: 1b63a9047e3af0996be924c1b033e6210683554b90bcaeb94e8655a15320f93b
   ami/en/test/sdm:
     n: 12620
     seconds: 31251.511
     ref_sha256: 72e6ce7a77ed38607ae6ac5e1bd3213844ca1d057af1910eb35e6392a3822a79
+    audio_sha256: a02d423c703922b118bc8481cbbaf521e847830177c857ad1e9de05815c2c906
   apptek-callcenter-dialogues/en/test:
     n: 873
     seconds: 543839.235
     ref_sha256: b65dffe3687a005fb9ace43f3f2dcd5e2b528b3e4e66d3c57d81d67f03ef3c27
+    audio_sha256: d61c563d2db70b968f406fe3ef6fb13d0f0a60596151eb5ec104d4f73320b823
   asr-leaderboard-longform/en/earnings21:
     n: 44
     seconds: 141345.853
     ref_sha256: b389952e7d229848fb56868c0ce6984a57b3ce041a8f08763e354391f56a329d
+    audio_sha256: 619ed616ebdd9a4edb9808aa4d79b6e619e9b311244d7c68b7332dfc3daee5bc
   chime6/en/test/close:
     n: 9900
     seconds: 19226.67
     ref_sha256: 0aad6e8d1dc300fb9d6e7c8cf21b8354ee7009d428760d0282a9c9bebe0f9259
+    audio_sha256: 368044e664c65d71b17c99a727d0f0f3083aa608a2fbc5829cc46f0da473bba0
   coraal/en/test/atl:
     n: 14
     seconds: 31034.3
     ref_sha256: 0cb798e720bbf6ebea3f432d0ac0b3ccad838d69955ade663ed8cd4ca36dddbb
+    audio_sha256: 10eff2017fd22a8b18d4f145fe7981c7b9cee520469f64234f0e40c5c070c8c9
   coraal/en/test/dca:
     n: 74
     seconds: 122551.592
     ref_sha256: 85bc5c174069e0063e1f698ee622608f24dd3cdd19b74f334ec3aa865ba49046
+    audio_sha256: 70e926fa4d4cb52a5c5ccc0d448fef2e293ebccf91a0147627435f86d8b340d0
   coraal/en/test/dcb:
     n: 63
     seconds: 165812.841
     ref_sha256: 4c5119fec7714b4262016c4acfdd24ae6a1a3851cf9f96ebfe1efd767e93a6da
+    audio_sha256: b861fd90a3df51ff0b0ccd2edef7b3c5e08ff5a38bb9cd1b7c4b9fe7ce4fb188
   coraal/en/test/dta:
     n: 40
     seconds: 90518.851
     ref_sha256: c61f2bacdc2d84457c6983a81f79b5a5f5bfb15bf0cd9c3f48ebfface3ba119b
+    audio_sha256: 684e9aa7a8c7396bc544eb4603e42e0fbd95da47926840fac2f4258eee879ab6
   coraal/en/test/les:
     n: 15
     seconds: 30397.601
     ref_sha256: eb58be405ec2cb8167ceb4778ada59e406e4ddfb5b6aec6a73b1f27ef79f6bcd
+    audio_sha256: 127b7f5fbaa4acbdbdf2a84285e86584402de061e39a2fdfa2085f816397c4cb
   coraal/en/test/prv:
     n: 32
     seconds: 50258.601
     ref_sha256: 2312201b3097cb572b6e930557730c331f36688223cdd72f5a46fa8590c733c8
+    audio_sha256: 4e83b90dcfb44647cf72147c2cbe5656300e9526cebd398e768379e729ff1a64
   coraal/en/test/roc:
     n: 19
     seconds: 47469.6
     ref_sha256: dab5d103c45193c1fc1ac8b50660c1745c568aabf36b811e1775f90e45636038
+    audio_sha256: 994b98823df69976fd3130c764f8bc478748db0a951d83bd22b292890fea1690
   coraal/en/test/vld:
     n: 14
     seconds: 41338.18
     ref_sha256: 93e6a5e5ce683e3802e9efe95d1366177c48cc8a10b50732e074ecff52b010c8
+    audio_sha256: da97049aed0b09ac43df162af81e69e8c53c207c515411184dd029b3fbcc9f43
   earnings22-cleaned-aa/en/test:
     n: 6
     seconds: 6900.938
     ref_sha256: 5abfb6ad26bc82c7265fc816f559bf219f420818baa8898450da4216cb016115
+    audio_sha256: 19ff951f2df8fc3b68fad1043b175943bee19609fc36dd58a900a462e1e48650
   edacc/en/test:
     n: 40
     seconds: 63080.558
     ref_sha256: 57df2b5df484ad6c29842ae7fcf18c8d8ffa3b24cb5308ddb4d712d5a3f300af
+    audio_sha256: 56523d930c824437e61424b623933eaac99ba43ec910febeea4dc5c35dbf84d6
   fleurs/en/test:
     n: 647
     seconds: 6387.9
     ref_sha256: 84f7e9f5dc85793ee0a2ca20087f80c30142df5d6589888773928e99231d54f9
+    audio_sha256: 289a6af6d37fa85327b035cfc0ed366e64d39f9f1b0cb5712cba92a0bdcd809d
   gigaspeechbench/en/test/domain/agr:
     n: 6469
     seconds: 37074.363
     ref_sha256: e4ea1b80c0890ad7387d7479809d9fa15ba846d21dfed23bab7db364ab9838c9
+    audio_sha256: b021242f6da26206db3b2daee0bc28c988f5fa5703bcce011c446b86c65198a9
   gigaspeechbench/en/test/domain/ait:
     n: 5356
     seconds: 37607.13
     ref_sha256: 6e2c515db07501ca78f79f122806e942da531080ab4cfe9c314e0891ff207936
+    audio_sha256: 01abca4948b82f88b7b3c15c86587b7930bad64407ff8fbbe9ca299104ea3199
   gigaspeechbench/en/test/domain/art:
     n: 5650
     seconds: 36387.916
     ref_sha256: 3f07a46b20b3175d453b61f169852c52d9f30d95a808e551e8f223e091d294ac
+    audio_sha256: 550608d71a52b6ceae442cefd75d2a5734bd21dbbe89155d8fe8650f92a469f2
   gigaspeechbench/en/test/domain/bio:
     n: 5285
     seconds: 37813.118
     ref_sha256: 526a746b3dc868fb338e473cb782d5f77e080e9f31b3fc646710e3cec27fd1f6
+    audio_sha256: b74908f8aa3d4209d9f924b2ae65bb3c9120bf307ec1125aea5014a18496dc4d
   gigaspeechbench/en/test/domain/ecm:
     n: 5609
     seconds: 38035.007
     ref_sha256: 9b37c1054f0afff86f5644c31552877291502089b89c37f6b30fe8e75c3291a9
+    audio_sha256: 2022c67edef614fe94575be34ab0215459cf2f90b58525c52f8cc7bfc1b23b70
   gigaspeechbench/en/test/domain/eng:
     n: 6640
     seconds: 41750.939
     ref_sha256: 7ca7a8bb509c3710db83b23650f0d93112c74c51be85e588065c8e7150816f26
+    audio_sha256: 11778e12ecff5d3acdf0855d8051d047e29eb2d099e7f168591e2718050acd7f
   gigaspeechbench/en/test/domain/ent:
     n: 8121
     seconds: 36245.488
     ref_sha256: 9aee3c7ded0a100feab36f7eb3d1bab68562ab3c0665696bc987cbe79b560c3c
+    audio_sha256: 2fd387417ea26dab1d3201f14c6e13a3c6f0de1fff7de1943c98140e6dcbbdeb
   gigaspeechbench/en/test/domain/fin:
     n: 5846
     seconds: 41065.548
     ref_sha256: 240d360f29fd272a0113a06722f234a8ba9f2eee617920e8c43d3252e7b06a91
+    audio_sha256: b0b0d9b6b2d4580ff0b9d1a83a7f1115efcbcb2e335a52ca57bac752425572f3
   gigaspeechbench/en/test/domain/hum:
     n: 4946
     seconds: 36082.569
     ref_sha256: f9eab2f33938a069700eadd5c86124524a006e547c8aa780737872122e9ee180
+    audio_sha256: 1729c2bf7dc3bc9c4e3cdd3085ac23a7ad36d883bf0a0065b8a051f5d8738ed6
   gigaspeechbench/en/test/domain/law:
     n: 7163
     seconds: 37111.587
     ref_sha256: 52a6e4b567eb9ac7291d156b2b470abeee9fccd67d7e8d278835e3dd5ad46ff2
+    audio_sha256: cd6ed5dbda7b58c6aa38602b39c4fbecf8099fd5ed49e5a3e4c8c51b7b31b7d6
   gigaspeechbench/en/test/domain/med:
     n: 5159
     seconds: 37106.308
     ref_sha256: 134a23e1325caf34b518415a92ef303fb6a2fb00c89995a349858a27ba8783e7
+    audio_sha256: 5fd3c8571f58f1e7d12483ec96010914b6d693966a0c7aa01c17981d9549d44f
   gigaspeechbench/en/test/domain/mil:
     n: 5212
     seconds: 40325.082
     ref_sha256: 2c0c08419e1d0b5e541ef3ccd7aff339d365412643fd959f21c3dbf1394d22d7
+    audio_sha256: 6288131a2bf86903655edf4e141cffc0d3ea02fabf06e22efc98f723ca7cbeb5
   gigaspeechbench/en/test/locale/chn:
     n: 6241
     seconds: 33910.818
     ref_sha256: 215d2183e0ffce6a7b85fdbb2112164612ae2c4e4f7f8a67e1ab68c7d2a823d2
+    audio_sha256: ba1a29c0fd3f28dff1257905bd83416e2b3d7f936b3be3d2a83e2e398b810a2a
   gigaspeechbench/en/test/locale/ind:
     n: 5467
     seconds: 39868.669
     ref_sha256: 5d7af5b0ca0e06ee69a32a8a83c6d22a659111f19bc46140bfd19f556dd3e4c4
+    audio_sha256: d4d134b420b291d3ef383361775cc135e9e1ebaff5102f2192edcec761cb458e
   gigaspeechbench/en/test/locale/jpn:
     n: 9109
     seconds: 35034.826
     ref_sha256: 4ec8617c0950d278323574d6fe470d19d072fc04a6d8972550116704e6b86f32
+    audio_sha256: 549d6977af695735ca17e264627290eeac942a967e66911c66c682887d03fa1b
   gigaspeechbench/en/test/locale/phl:
     n: 8190
     seconds: 38533.698
     ref_sha256: 72cd446f21658d01015128d5093ea959629ace65ec6bc2be184872d29d30235c
+    audio_sha256: f6890f4d66f9064a36cb45108db096175919ed8f080a49d625f0ba80f48dd307
   gigaspeechbench/en/test/locale/sct:
     n: 12343
     seconds: 40222.935
     ref_sha256: 5ba415c8ca3f5027d073e58685641ae933b6741b4bbaaa74443e5f4fe008fd6f
+    audio_sha256: eaec299df8a200035dd45228334e2c2df4483cd09484ef9f3249b117502b3fdd
   gigaspeechbench/en/test/locale/sgp:
     n: 9020
     seconds: 38525.345
     ref_sha256: 3295d600d3a2b200a878b7e1fab7624361f4d28f94f2deaed7cc75f5d4d567b2
+    audio_sha256: 88ee139fbb2d75c991ae59272dfee5ce041890f6151573080997a25d9fd80661
   icnale/en/test/CHN:
     n: 600
     seconds: 35936.572
     ref_sha256: e5e9a55e35403d5fedf47147e0df8508451e90a053295da201e72d89afdbb193
+    audio_sha256: 209c1a1ca1cce5d950c47caf894c030e21c613bde42530853f3dad23e652809d
   icnale/en/test/ENS:
     n: 600
     seconds: 35951.813
     ref_sha256: 160620a59fb751bdc69f1c7402a56ec88e64b1b327ef5b2609766832a401e793
+    audio_sha256: 4d945d2fab5bf30aeb15f708e8ba744326af889110cdabfe8111b9aa10011e8c
   icnale/en/test/HKG:
     n: 200
     seconds: 11985.527
     ref_sha256: 54e8c08dd16c43bc4e656711917dd4057049adb5ed867f990042238d957fb22b
+    audio_sha256: b083cd9fb4f8d476f8eaa1a57e3f6804717586a2207208f7d8c83cfee73817bb
   icnale/en/test/IDN:
     n: 400
     seconds: 23970.842
     ref_sha256: a0b9918fdd48e8640b28470518c0f728e507aff813346c342a2826eda91e2c45
+    audio_sha256: 65b6cddc72f49714cde7e28c8dfd0f494a12d43aa6ce02ef8de95b3752b44b17
   icnale/en/test/JPN:
     n: 599
     seconds: 36171.514
     ref_sha256: 9a0d015ff26b5a46119ed3f058b0e7e995e7c99c7f0d072ce796196c62409490
+    audio_sha256: c3ee47ea321cf9e27e60973792d3f4e274dd0be5510edd82ec267e52fbf66647
   icnale/en/test/KOR:
     n: 400
     seconds: 23964.848
     ref_sha256: b67a9c8a9096533a0c34d3deea9fb5933be8ffd9611ada7b092f8aa43b12783f
+    audio_sha256: fea2460cf55b5c5a125c6626dafdc4515ccbe695db5c98073e927cb2b837543e
   icnale/en/test/PAK:
     n: 400
     seconds: 24035.478
     ref_sha256: a4e0d1f1ce87e466d74d6fb2b55997c9bf295b2f6e81a1db7dc7ea52b6e46590
+    audio_sha256: dea62fd2855c498b788bce9c4eb3be51613156a0ea4c72edeee268ae55927719
   icnale/en/test/PHL:
     n: 400
     seconds: 23969.45
     ref_sha256: 4efb3e4b2d6a231d131e0e4e1ec9e756fc63942350235131ad51fc6a2c54238a
+    audio_sha256: a0a4006b619be6be77d4635846ae6e1b64a07d8bfe2ee4d0811e0b8523a288be
   icnale/en/test/SIN:
     n: 200
     seconds: 11984.913
     ref_sha256: 6be7f3e99986728f4088d46de62e6ca0023e075beeea39f7d2c6fa750e490c0d
+    audio_sha256: c24106ece89f634d49353c20aff5f0e4ec8f756163740c122e8e5161cb4c2e9f
   icnale/en/test/THA:
     n: 200
     seconds: 11950.98
     ref_sha256: 58f7351cb98146c993d87c919b09ae04eb0505062483f18421b3debbfd957357
+    audio_sha256: fe61eda064e435e8d0a6229a86e99765b6aad2402af69e15753d65a93552c2b6
   icnale/en/test/TWN:
     n: 400
     seconds: 23971.023
     ref_sha256: 786327229a55faaf00e51fd2eb9d32841b7b74d5558f141585802ebda50dd475
+    audio_sha256: e0619106e6587ccd707f5c99f748103ee350145dadbdbc2ff6b3b78cfc00f488
   mmcsg/en/test/close:
     n: 3398
     seconds: 18617.486
     ref_sha256: 095bfbb4c91ae11bf75c538d4a685c1d61e5163a97db62713f6bedf3764ea04e
+    audio_sha256: 6f786be5e1b40b0d80cc393faaef09afb9a71439a54b65761add182d476a8c11
   mmcsg/en/test/far:
     n: 3264
     seconds: 16414.203
     ref_sha256: bd69b21dfe2605a076986c5b2b0203a24476da791a169ca9fa1b0c16b7b551fb
+    audio_sha256: 82f81bc7ee6d1c25258c755f619e27eec4570a3ca19166a16ec26ad257304b6c
   monsoonasr/en/test:
     n: 2102
     seconds: 20247.607
     ref_sha256: a6d121d79393aefde50492b226d0c0aa7ea1570fadb2b40409171fb6cce22af9
+    audio_sha256: 8b2fa2c9e88a9bcb2e13a55b3f5f8f88f6604c1c1e66e0ee2d4e49ab2f6f7504
   nptel2020/en/test/pure:
     n: 998
     seconds: 7808.37
     ref_sha256: 90220b993da675ea28080a29a2462f8b5629fc55a32199e88cdd60baccb3b0bd
+    audio_sha256: 3e604b2978eb2bf032cf2ac9bdd118d818d70583ec29b6a8317295b7f84c88ab
   open-asr-leaderboard/en/ami_cleaned/test:
     n: 7805
     seconds: 28856.7
     ref_sha256: 78132f8ed36f36ea721bafe959ac8b536e080383c0378618581818e78165be31
+    audio_sha256: c2b0ca4f722f820e20311b2ea362e8cdf26534df4c82ca32b6def17455168dd6
   open-asr-leaderboard/en/gigaspeech_cleaned/test:
     n: 18768
     seconds: 126528.787
     ref_sha256: 8665e81b86a2a0b0632f9202078a67fd3c19d7ba102e18393cd9cd1e26094680
+    audio_sha256: 1c13bdf95ffff4aa19bb6702776dc7f9093b8e6b868a7d72552f8fa2b171945f
   open-asr-leaderboard/en/librispeech/test.clean:
     n: 2620
     seconds: 19452.481
     ref_sha256: 7c20263de7abf8c335357c23d712744d6ce8a5f309d9823b578fc11825025a52
+    audio_sha256: 425fd725b7360a14d2fc75e15bda2ec0d0f53e7e60de99f36b724f9f429cc6d5
   open-asr-leaderboard/en/librispeech/test.other:
     n: 2939
     seconds: 19229.57
     ref_sha256: 034418a96b6aefb6760c43f90486d99712deb32839e287349b78d2c23a17fe38
+    audio_sha256: 1392e4a952d913b72550f183736048d91c85f1a0adddc40071b247e5022072d3
   open-asr-leaderboard/en/spgispeech/test:
     n: 39341
     seconds: 360007.499
     ref_sha256: 3c3545e8d86738c52a9b8d93958ab96d2e761973c9b5d7ab569e9482f304675f
+    audio_sha256: 6fed2554a62ef3accec454be10006d480de351f2a7bf290b062e5f1fc45b58fa
   open-asr-leaderboard/en/voxpopuli_cleaned_aa/test:
     n: 628
     seconds: 7122.378
     ref_sha256: 3201d12a4e4a7d148b075f98bf93ef51fb56ce56b3c2f7e3b2c00b92eb94c20c
+    audio_sha256: 021e3ffbe6d425d142fb63a6902157eeddc42dd31fcf749c5286442c45a05a32
   rev16/en/test:
     n: 16
     seconds: 58180.063
     ref_sha256: 1b1fca80a426f202610272b6515691f105784dd225df39ef99ffaa2320c34293
+    audio_sha256: f039ee4e2d06ac8adf8fabeeb7c99e493533b8670be61a313bfca5d751f388d7
   svarah/en/test:
     n: 6656
     seconds: 34611.998
     ref_sha256: 6c590b75de5a72576d0d209a8786624354bd0f0709999800f233145af912a7eb
+    audio_sha256: 31a25293d9a4d9c7a7c09be7326e71312b77ff15112422a8278f6b713298e3a1
   urgent2024/en/test/noisy:
     n: 1000
     seconds: 6928.642
     ref_sha256: b699071d9a04df3d0c3cd66407d1e57b9b2f95a473f4d20f317ab18074f38166
+    audio_sha256: 682b82c3a5a5b9f52d6de45243cea7fba014a4e14b48f82a6f01ee61b8abd5b4

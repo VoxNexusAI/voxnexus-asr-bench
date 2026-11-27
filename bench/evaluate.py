@@ -67,7 +67,19 @@ def evaluate(bench_name, root, preds_dir, exact=False, leaves=None) -> dict:
     rep = benchmark.aggregate(bench, {k: v["score"] for k, v in detail.items()})
     rep["leaf_detail"] = detail
     rep["exact"] = exact
+    rep["run"] = provenance(preds_dir, bench.lang)
     return rep
+
+
+def provenance(preds_dir, lang) -> dict:
+    """The recipe and the environment records that ``bench run`` left in the predictions directory."""
+    out = {"recipe": None, "environments": []}
+    p = os.path.join(preds_dir, f"recipe.{lang}.json")
+    if os.path.exists(p):
+        out["recipe"] = json.load(open(p, encoding="utf-8"))
+    for f in sorted(glob.glob(os.path.join(preds_dir, "env", f"{lang}.shard*.json"))):
+        out["environments"].append({"file": os.path.basename(f), **json.load(open(f, encoding="utf-8"))})
+    return out
 
 
 def markdown(rep: dict) -> str:

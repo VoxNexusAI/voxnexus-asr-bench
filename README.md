@@ -26,31 +26,92 @@ A manifest row is one utterance: `id`, `audio_filepath`, `duration`, `text` (the
 pip install -r requirements.txt            # scoring + the common prepare dependencies
 python corpora/aishell4/prepare.py --src <unpacked test.tar.gz> --root <data root>    # for every corpus
 python -m bench verify --benchmark zh --data <data root>                               # check fingerprints
+python -m bench verify --benchmark zh --data <data root> --audio                       # ... and every audio sample (slower)
 python -m bench run    --benchmark zh --data <data root> --recipe recipes/paraformer-zh.yaml --out runs/paraformer-zh [--shard i/N]
 python -m bench score  --benchmark zh --data <data root> --preds runs/paraformer-zh
 ```
 
-`run` writes one file per leaf and shard and skips finished ones, so it can be resumed and spread over
-processes (`--shard i/N`, one or more processes per GPU). `score` refuses to score if a shard or an utterance
-is missing.
+Python >= 3.10.
+
+`verify` compares each leaf with the fingerprint pinned in the benchmark: number of utterances, total duration, a hash
+of the references and, with `--audio`, a hash of the decoded 16-bit samples, so a mistake anywhere between the
+download and the FLAC files shows up. A few English corpora are resampled or decoded by libraries whose output can
+change by a sample between versions (listed under `audio_tool_dependent` in `benchmarks/en.yaml`, with the versions
+the pinned data was built with); an audio mismatch there is a warning, not an error.
+
+`run` writes one file per leaf and shard and skips finished ones, so it can be resumed (run the same command
+again) and spread over processes. To use several GPUs, start one process per shard and pin each to a GPU:
+
+```bash
+N=16; GPUS=8                                                    # 16 shards, 2 processes per GPU
+for i in $(seq 0 $((N - 1))); do
+  CUDA_VISIBLE_DEVICES=$((i % GPUS)) python -m bench run --benchmark zh --data <data root> \
+    --recipe recipes/paraformer-zh.yaml --out runs/paraformer-zh --shard $i/$N > runs/paraformer-zh.$i.log 2>&1 &
+done
+wait
+python -m bench score --benchmark zh --data <data root> --preds runs/paraformer-zh
+```
+
+Adapters default to `device: cuda:0`; `CUDA_VISIBLE_DEVICES` decides which physical GPU that is. `score` refuses to
+score if a shard or an utterance is missing (a crashed shard shows up there; rerun its command). The first
+`run` pins the resolved recipe in `<out>/recipe.<lang>.json` and later processes with different settings are
+refused, so one output directory never mixes predictions from two configurations. Every process also records
+its environment (Python, package versions, repository commit, GPUs) under `<out>/env/`; `score` copies the
+recipe and these records into `report.<benchmark>.json`.
 
 Some `prepare.py` scripts need more than `requirements.txt`: `ffmpeg` on the path (AfriSpeech-Dialog).
 Each script's docstring says what it reads and needs.
 
 ### Adapters
 
-| adapter | models (recipes) | runtime |
+The adapters here are worked examples for four common runtimes, not a model zoo; each has one or more recipes.
+
+| adapter | recipes | runtime |
 |---|---|---|
-| `funasr` | Paraformer-zh, SenseVoice-Small | `funasr` |
-| `whisper` | Whisper (multilingual and `.en`) | `transformers` |
-| `nemo` | Canary, Parakeet (`.nemo`) | `nemo_toolkit[asr]` |
-| `sherpa_onnx` | zipformer transducers (offline / streaming), streaming zipformer CTC, Paraformer ONNX | `sherpa-onnx` (GPU build for `provider: cuda`) |
-| `moonshine` | Moonshine (incl. the streaming architecture) | `transformers>=5.2` |
-| `remote_code` | Niagara, ASR4All (models that ship their own code) | `transformers` |
-| `auden` | Auden ASR | the `auden` source tree (`auden_src`) + `lhotse`; k2 is optional |
-| `dolphin` | Dolphin | `dataoceanai-dolphin` |
+| `whisper` | `whisper-small.en`, `whisper-small` (attention encoder-decoder) | `transformers` |
+| `nemo` | `canary-180m-flash` (multitask AED), `parakeet-tdt_ctc-110m` (TDT/CTC hybrid) | `nemo_toolkit[asr]` |
+| `funasr` | `paraformer-zh`, `sensevoice-small` | `funasr` |
+| `sherpa_onnx` | `xiaomi-zipformer-small-streaming-c64` (streaming transducer), `sherpa-zipformer-small-ctc-zh-streaming` (streaming CTC), `paraformer-zh-small-int8` (offline Paraformer ONNX); offline transducers use the same adapter with `mode: offline` | `sherpa-onnx` (GPU build for `provider: cuda`) |
 
 A recipe pins the adapter arguments, chunk length and batch size; model paths are left for you to fill in.
+
+### Adding a model
+
+Write `adapters/<name>.py` with a class `Adapter`: the constructor takes the recipe's `args`, and
+`transcribe(audios, sampling_rate, lang)` gets a list of mono float32 arrays at 16 kHz (recordings longer than
+the recipe's `chunk_length_s` are already cut into chunks) and returns one raw transcript per array, in order.
+
+```python
+# adapters/my_model.py
+import numpy as np
+
+
+class Adapter:
+    def __init__(self, model_path: str, device: str = "cuda:0"):
+        from my_asr import load                      # the model's own package
+        self.model = load(model_path, device=device)
+
+    def transcribe(self, audios, sampling_rate, lang):
+        if lang not in ("en", "zh"):
+            raise ValueError(f"unsupported language {lang!r}")    # never fall back to another language
+        return [self.model.recognize(np.asarray(a, dtype=np.float32), language=lang) for a in audios]
+```
+
+```yaml
+# recipes/my-model.yaml
+model: my-model
+adapter: my_model                 # module name under adapters/
+args: {model_path: <path to the checkpoint>}
+chunk_length_s: 30                # long-form chunk length; the best value depends on the model
+batch_size: 16                    # audios per transcribe() call (also capped by max_batch_audio_s, default 480 s)
+langs:                            # languages the recipe supports; per-language keys override the ones above
+  en: {}
+  zh: {args: {model_path: <path to the Chinese checkpoint>}}
+```
+
+Rules: return the model's raw text (normalization happens at scoring time, identically for every model); raise
+for a language the model does not support; if the output of a model depends on what else is in the batch
+(zero padding changes the decoding), set `batch_size: 1`.
 
 ## Scoring
 
@@ -82,12 +143,11 @@ components, each rounded to 2 decimals before averaging further.
 ## Status
 
 `en` (27 components, 60 leaves, 866 h) and `zh` (20 components, 56 leaves, 380 h) are
-complete: every leaf has a `prepare.py` and a pinned fingerprint, and `verify` passes on data built from the
-official downloads. Every recipe in `recipes/` has been run end to end over its benchmark(s) with this harness.
+complete: every leaf has a `prepare.py` and a pinned fingerprint (references and audio), and `verify --audio` passes
+on data built from the official downloads. Every recipe in `recipes/` has been run end to end over its benchmark(s) with this harness.
 
 Run-to-run differences to expect: batched inference is not bit-exact, so changing the number of shards or the
-batch size moves a leaf by up to about 0.1 and the global score by a few hundredths. Models whose output
-depends on what else is in the batch (Auden, Dolphin, Moonshine) are run one recording at a time.
+batch size moves a leaf by up to about 0.1 and the global score by a few hundredths.
 
 ## License
 
