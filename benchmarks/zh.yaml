@@ -8,10 +8,16 @@
 # `fingerprints` (filled by `python -m bench fingerprint`) pins every leaf: number of utterances, total
 # audio seconds and sha256 of the reference texts, plus `audio_sha256` over the decoded samples (checked by
 # `verify --audio`). `verify` refuses to score data that does not match.
+#
+# `audio_tool_dependent`: corpora whose prepare.py decodes with a library whose output can change by a few samples
+# between versions (WenetSpeech: Opus decoded by libsndfile). An audio mismatch there is reported as a warning, not
+# an error. The pinned values come from data built with libsndfile 1.2.2.
 name: zh
 version: v1
 lang: zh
 metric: CER
+audio_tool_dependent:
+- wenetspeech/
 groups:
   read:
     aishell1:

@@ -11,7 +11,7 @@ Rules:
   with `;`. Time stamps: `MM:SS:CS` on their own line or glued to a sentence, including un-carried `MM:SS:100`,
   run-together negatives `-1:48:-3-1:48:-3`, and half-bracketed `[02:57:98`. The result is checked for leftovers;
 * audio = ffmpeg resample to 16 kHz mono FLAC (default resampler), no level change. Needs `ffmpeg` on PATH;
-  the resampler output can differ slightly between ffmpeg builds, so audio is not part of the fingerprint.
+  the resampler output can differ slightly between ffmpeg builds (the reference runs used ffmpeg 7.0.2): audio_sha256 pins the samples, but another build can change a few of them; `verify --audio` then warns instead of failing.
 
 Usage: python corpora/afrispeech-dialog/prepare.py --src <repo snapshot with metadata.csv> --root <data root>
 """

@@ -8,8 +8,7 @@ Rules:
 * one utterance per episode; reference = `transcription` with surrounding white space stripped;
 * audio = the embedded MP3 decoded by libsndfile to float32, channels averaged, resampled to 16 kHz with soxr
   (quality HQ) and padded/trimmed to ceil(n * 16000 / sr) samples (as librosa.resample), quantized to 16-bit. Decoding MP3 and
-  resampling are implementation-dependent (the reference runs used libsndfile 1.2.2 and soxr 1.1.0), so audio is
-  not part of the fingerprint;
+  resampling are implementation-dependent (the reference runs used libsndfile 1.2.2 and soxr 1.1.0): audio_sha256 pins the samples, but another build can change a few of them; `verify --audio` then warns instead of failing;
 * id = `file_number`.
 
 Usage: python corpora/rev16/prepare.py --src <dir with the whisper_subset parquets> --root <data root>

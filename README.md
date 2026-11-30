@@ -35,9 +35,10 @@ Python >= 3.10.
 
 `verify` compares each leaf with the fingerprint pinned in the benchmark: number of utterances, total duration, a hash
 of the references and, with `--audio`, a hash of the decoded 16-bit samples, so a mistake anywhere between the
-download and the FLAC files shows up. A few English corpora are resampled or decoded by libraries whose output can
-change by a sample between versions (listed under `audio_tool_dependent` in `benchmarks/en.yaml`, with the versions
-the pinned data was built with); an audio mismatch there is a warning, not an error.
+download and the FLAC files shows up. Some corpora are resampled or decoded by libraries whose output can change by
+a sample between versions (eight English corpora, and WenetSpeech's Opus audio in Mandarin; listed under
+`audio_tool_dependent` in `benchmarks/<lang>.yaml`, with the versions the pinned data was built with); an audio
+mismatch there is a warning, not an error.
 
 `run` writes one file per leaf and shard and skips finished ones, so it can be resumed (run the same command
 again) and spread over processes. To use several GPUs, start one process per shard and pin each to a GPU:
@@ -193,7 +194,7 @@ sharding) differ by at most 0.04 globally, 0.14 in a group and 0.38 in a leaf (a
 usually means different data (run `verify --audio`), a different model revision, or a different recipe.
 
 Access: most corpora are free downloads. These need an account, an accepted agreement or a request first: ChildMandarin,
-SeniorTalk, CS-Dialogue and Svarah (gated on Hugging Face), WenetSpeech (password from the authors), TALCS (from TAL),
+SeniorTalk, CS-Dialogue and Svarah (gated on Hugging Face), WenetSpeech (password from the authors),
 ICNALE (registration), MMCSG (Meta's license agreement), Mandarin Heavy Accent (MagicHub account), and the
 GigaSpeech / SPGISpeech parts of the Open ASR Leaderboard sets (their own terms). Each `prepare.py` says where to get it.
 

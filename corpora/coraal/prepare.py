@@ -9,7 +9,7 @@ Rules:
 * one utterance per row (interview recording), reference = `text` with surrounding white space stripped;
 * audio = the 44.1 kHz WAV as float32 (channels averaged if any), resampled to 16 kHz with soxr (quality HQ) and
   padded/trimmed to ceil(n * 16000 / sr) samples (as librosa.resample), quantized to 16-bit; resampling is
-  implementation-dependent (the reference runs used soxr 1.1.0), so audio is not part of the fingerprint;
+  implementation-dependent (the reference runs used soxr 1.1.0): audio_sha256 pins the samples, but another build can change a few of them; `verify --audio` then warns instead of failing;
 * id = `file_id` (e.g. ATL_se0_ag2_m_02_1).
 
 Usage: python corpora/coraal/prepare.py --src <snapshot dir with ATL/ DCA/ ...> --root <data root> [--sites atl ...]

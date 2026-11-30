@@ -1,12 +1,12 @@
 """TALCS test -> leaf `talcs/zh/test`.
 
 Source: TAL_CSASR (Mandarin-English code-switching lessons from TAL Education; https://ai.100tal.com/dataset),
-mirrored on Hugging Face as `csukuangfj/tal_csasr` at revision 6b9557b6da11a4d92040003a95d5c862918e4eb9:
+mirrored on Hugging Face as `csukuangfj/tal_csasr` (a *model* repository, not a dataset one: download it with
+`--repo-type model`) at revision 6b9557b6da11a4d92040003a95d5c862918e4eb9:
 22 parts `TAL_CSASR.tar.partaa ... partav` (63 GB, train + dev + test). The parts are read in order as one
-stream and only `test_set` is extracted; no need to join or unpack them first. As of 2026-11 the Hugging Face mirror is no
-longer public: request the data from TAL (the dataset page above) and point `--src` at the parts; `verify --audio` then
-confirms that the result is identical.
-License: terms of use on TAL's dataset page (the Hugging Face mirror states none).
+stream and only `test_set` is extracted; no need to join or unpack them first.
+License: terms of use on TAL's dataset page (the Hugging Face mirror states none). The data can also be requested from TAL
+directly; `verify --audio` confirms that the result is identical.
 
 Rules:
 * one utterance per test wav (15,000), whole file, 16 kHz mono 16-bit;

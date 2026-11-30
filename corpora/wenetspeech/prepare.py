@@ -12,7 +12,7 @@ Rules:
   (published in https://github.com/wenet-e2e/WenetSpeech/issues/63); the corrected text is used;
 * audio = the Opus source decoded with libsndfile to 16 kHz mono, samples [round(begin*16000), + round((end-begin)*16000));
   a window may run up to 0.1 s past the end of the file and is then shorter. Opus decoding can differ in the last
-  bits between decoder builds, so audio is not part of the fingerprint.
+  bits between decoder builds (the reference runs used libsndfile 1.2.2): audio_sha256 pins the samples, but another build can change a few of them; `verify --audio` then warns instead of failing.
 
 Usage: python corpora/wenetspeech/prepare.py --src <decrypted tree with WenetSpeech.json and audio/> --root <data root>
 """
