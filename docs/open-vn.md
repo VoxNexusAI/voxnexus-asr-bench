@@ -208,5 +208,5 @@ scores from different versions are not comparable.
 
 Most corpora are free downloads. These need an account, an accepted agreement or a request first: ChildMandarin,
 SeniorTalk, CS-Dialogue and Svarah (gated on Hugging Face), WenetSpeech (password from the authors), ICNALE
-(registration), MMCSG (Meta's license agreement), Mandarin Heavy Accent (MagicHub account), and SPGISpeech (Kensho
-user agreement). Several corpora are non-commercial; follow each corpus's terms.
+(registration), MMCSG (Meta's license agreement), Mandarin Heavy Accent (MagicHub account), and the GigaSpeech (registration) and SPGISpeech (Kensho
+user agreement) parts of the Open ASR Leaderboard sets. Several corpora are non-commercial; follow each corpus's terms.
