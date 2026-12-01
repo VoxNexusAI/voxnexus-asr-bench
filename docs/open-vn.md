@@ -16,11 +16,6 @@ The definitions are `benchmarks/zh.yaml` and `benchmarks/en.yaml`; everything be
 from the `corpora/<corpus>/prepare.py` scripts. The command-line ids are `zh` and `en`
 (`python -m bench score --benchmark zh ...`).
 
-**Difference from the report snapshot.** The report's Table 2 gives 286,237 Mandarin scored utterances: the results
-in the report were produced on an internal copy that had 18 SpeechIO utterances set aside for review. This release
-keeps them as published (286,255). The effect on the Mandarin macro score is about 0.001; English counts and hours
-are identical.
-
 ## Structure
 
 ```

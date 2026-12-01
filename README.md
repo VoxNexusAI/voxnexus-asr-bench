@@ -7,8 +7,8 @@
   <p>A multi-scenario Mandarin and English ASR benchmark, and the code to reproduce it.</p>
   <p>
     <a href="docs/open-vn.md"><img src="https://img.shields.io/badge/Benchmark-Open%20VN-5C6EF8" alt="Open VN"></a>
-    <a href="https://huggingface.co/cybernexusai/VoxNexus-ASR-zh-28M-v1"><img src="https://img.shields.io/badge/%F0%9F%A4%97-VoxNexus--ASR--zh--28M--v1-FFD21E" alt="VoxNexus-ASR-zh-28M-v1"></a>
-    <a href="https://huggingface.co/cybernexusai/VoxNexus-ASR-en-24M-v1"><img src="https://img.shields.io/badge/%F0%9F%A4%97-VoxNexus--ASR--en--24M--v1-FFD21E" alt="VoxNexus-ASR-en-24M-v1"></a>
+    <a href="https://huggingface.co/voxnexusai/VoxNexus-ASR-zh-28M-v1"><img src="https://img.shields.io/badge/%F0%9F%A4%97-VoxNexus--ASR--zh--28M--v1-FFD21E" alt="VoxNexus-ASR-zh-28M-v1"></a>
+    <a href="https://huggingface.co/voxnexusai/VoxNexus-ASR-en-24M-v1"><img src="https://img.shields.io/badge/%F0%9F%A4%97-VoxNexus--ASR--en--24M--v1-FFD21E" alt="VoxNexus-ASR-en-24M-v1"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue" alt="Apache-2.0"></a>
   </p>
 </div>
@@ -80,8 +80,8 @@ The same weights decode both in streaming mode and offline; both are published a
 
 | Model | Language | Inference params | ONNX FP32 / INT8 | Open ASR Leaderboard (7 sets) |
 |---|---|---:|---:|:---:|
-| [VoxNexus-ASR-zh-28M-v1](https://huggingface.co/cybernexusai/VoxNexus-ASR-zh-28M-v1) | Mandarin (incl. code-switching) | 25.81M | 99.6 MB / 28.3 MB | – |
-| [VoxNexus-ASR-en-24M-v1](https://huggingface.co/cybernexusai/VoxNexus-ASR-en-24M-v1) | English | 23.51M | 90.8 MB / 26.0 MB | 7.98 offline / 8.94 streaming |
+| [VoxNexus-ASR-zh-28M-v1](https://huggingface.co/voxnexusai/VoxNexus-ASR-zh-28M-v1) | Mandarin (incl. code-switching) | 25.81M | 99.6 MB / 28.3 MB | – |
+| [VoxNexus-ASR-en-24M-v1](https://huggingface.co/voxnexusai/VoxNexus-ASR-en-24M-v1) | English | 23.51M | 90.8 MB / 26.0 MB | 7.98 offline / 8.94 streaming |
 
 ## Quick start
 

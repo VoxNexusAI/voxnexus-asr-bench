@@ -30,9 +30,6 @@ configurations.
 | `whisper-small.en` | 244M | offline | 15.34 | 4.94 | 22.45 | 18.54 | 14.63 | 9.79 |
 | `xiaomi-zipformer-small-streaming-c64` | 35M | streaming 1.28 s | 22.59 | 12.44 | 27.21 | 29.95 | 24.55 | 15.29 |
 
-The Mandarin numbers in the technical report were computed on a snapshot that differs from v1 in 18 SpeechIO
-utterances, which moves the Mandarin macro average by about 0.001.
-
 ## How the recipe rows were produced
 
 Model files at the revision in each recipe's `source`, the recipe's chunk length and batch size, 16-32 shards over
