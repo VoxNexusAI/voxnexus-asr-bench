@@ -1,6 +1,9 @@
-# zh (v1): the benchmark definition. Changing any leaf, rule or normalizer means a new version.
+# Open VN Mandarin (v1): the Mandarin half of the Open VN benchmark (VoxNexus-ASR technical report, Section 4). Definition,
+# composition and scoring rules are described in docs/open-vn.md. Changing any leaf, rule or normalizer means a
+# new version; `name` is the id used on the command line and in report file names, `title` is the display name.
 #
-# Scoring: each leaf gets a corpus-level CER (errors / reference tokens). A component is the
+# Scoring: each leaf gets a corpus-level MER (errors / reference tokens; a token is one Chinese character or one
+# run of Latin letters/digits, so on text without Latin words MER equals CER). A component is the
 # unweighted mean of its leaves; a group is the unweighted mean of its components; the global score is
 # the unweighted mean of ALL components (not of the groups). Every level is rounded to 2 decimals before
 # it is averaged further, exactly as in the published tables.
@@ -13,9 +16,10 @@
 # between versions (WenetSpeech: Opus decoded by libsndfile). An audio mismatch there is reported as a warning, not
 # an error. The pinned values come from data built with libsndfile 1.2.2.
 name: zh
+title: Open VN Mandarin
 version: v1
 lang: zh
-metric: CER
+metric: MER
 audio_tool_dependent:
 - wenetspeech/
 groups:
@@ -46,7 +50,7 @@ groups:
   accent:
     mandarin-heavy-accent:
     - mandarin-heavy-accent/zh/test
-  domain:
+  domain-specific:
     speechio:
     - speechio/zh/test/SPEECHIO_ASR_ZH00001
     - speechio/zh/test/SPEECHIO_ASR_ZH00002
@@ -87,7 +91,7 @@ groups:
     - gigaspeechbench/zh/test/domain/law
     - gigaspeechbench/zh/test/domain/med
     - gigaspeechbench/zh/test/domain/mil
-  codeswitch:
+  code-switching:
     cs-dialogue:
     - cs-dialogue/zh/test/segment
     talcs:

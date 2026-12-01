@@ -84,7 +84,7 @@ def provenance(preds_dir, lang) -> dict:
 
 def markdown(rep: dict) -> str:
     m = rep["metric"]
-    lines = [f"# {rep['benchmark']} ({rep.get('version', '')})", "", f"**{m} {rep['score']:.2f}** (mean of {rep['n_components']} components)", "",
+    lines = [f"# {rep.get('title') or rep['benchmark']} ({rep.get('version', '')})", "", f"**{m} {rep['score']:.2f}** (mean of {rep['n_components']} components)", "",
              f"| group | component | {m} |", "|---|---|---:|"]
     for g, gr in rep["groups"].items():
         lines.append(f"| **{g}** | | **{gr['score']:.2f}** |")

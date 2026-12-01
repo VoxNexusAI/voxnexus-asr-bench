@@ -1,7 +1,9 @@
 # voxnexus-asr-bench
 
-Reproducible ASR evaluation on public test sets: English (`en`, 27 components) and Mandarin
-Chinese (`zh`, 20 components). The repository has three parts:
+Reproducible ASR evaluation on **Open VN**, the benchmark of the VoxNexus-ASR technical report: Open VN English
+(`en`, 27 components) and Open VN Mandarin (`zh`, 20 components), built only from public test sets. What is in
+it, how each corpus is turned into evaluation data and how it is scored is described in [`docs/open-vn.md`](docs/open-vn.md).
+The repository has three parts:
 
 1. **data**: one `prepare.py` per corpus turns the files *you* downloaded from the official source into
    evaluation data (16 kHz mono FLAC + `manifest.jsonl`). No audio or text is redistributed here.
@@ -11,6 +13,7 @@ Chinese (`zh`, 20 components). The repository has three parts:
 ```
 corpora/<corpus>/prepare.py     official download -> <root>/<corpus>/<lang>/<leaf>/{manifest.jsonl, audio/}
 benchmarks/<lang>.yaml         groups -> components -> leaves, plus a fingerprint per leaf
+docs/open-vn.md                 benchmark definition: composition, data processing, metrics
 bench/                          harness; knows nothing about specific languages
 bench/langs/<lang>.py           language plugin: normalizer, token unit, compound merging
 bench/langs/vendor/             third-party normalizers, pinned (see its README)
@@ -124,7 +127,7 @@ What is ours and what is taken from elsewhere:
 | bracket guard | unbalanced or > 10-word `(`/`[`/`<` spans: only the bracket is removed | same | ours (`bench/text.py`): the Whisper regexes would otherwise delete everything up to the next `)`, which on long-form can be hours of text |
 | normalizer | Whisper `EnglishTextNormalizer` (spelling map, numbers to digits, fillers, punctuation) | Fun-ASR `whisper_mix_normalize`: Latin segments through Whisper's English/basic normalizer; Chinese segments TN (`cn_tn.py`, Zhiyang Zhou / Jiayu Du) then ITN (`format5res.py`, Mengze Chen), so `2024` and `二零二四` match; traditional -> simplified (`zhconv`) | [huggingface/open_asr_leaderboard](https://github.com/huggingface/open_asr_leaderboard) `normalizer/` (Apache-2.0; itself copied from [openai/whisper](https://github.com/openai/whisper), MIT), frozen at its 2025-09 state; [QwenAudio/Fun-ASR](https://github.com/QwenAudio/Fun-ASR) `tools/` (Apache-2.0) as of 2026-09-07. Copies in `bench/langs/vendor/` |
 | tokens | words | NFKC, lower-case, punctuation dropped, every CJK character one token, a run of Latin letters/digits one token | Chinese token step is ours (Fun-ASR's pipeline keeps punctuation) |
-| alignment | kaldialign 0.12.0 `edit_distance(merge_compounds=True)`: `white paper` = `whitepaper` | plain Levenshtein (rapidfuzz), no compound merging | English: same as the Open ASR Leaderboard's `score_results`; Chinese: standard character error rate (mixed error rate on code-switched text) |
+| alignment | kaldialign 0.12.0 `edit_distance(merge_compounds=True)`: `white paper` = `whitepaper` | plain Levenshtein (rapidfuzz), no compound merging | English: same as the Open ASR Leaderboard's `score_results`; Chinese: mixed error rate (MER), which equals the character error rate on text without Latin words |
 | rate | corpus-level: errors / reference tokens | same | |
 | exclusions | utterances whose normalized reference is empty; audio < 50 ms | same | the empty-reference rule follows the leaderboard; the 50 ms rule is ours |
 
@@ -144,8 +147,8 @@ components, each rounded to 2 decimals before averaging further.
 
 ## Status
 
-`en` (27 components, 60 leaves, 866 h) and `zh` (20 components, 56 leaves, 380 h) are
-complete: every leaf has a `prepare.py` and a pinned fingerprint (references and audio), and `verify --audio` passes
+`en` (Open VN English: 27 components, 60 leaves, 249,086 scored utterances, 865.6 h) and `zh` (Open VN Mandarin: 20
+components, 56 leaves, 286,255 scored utterances, 380.0 h) are complete: every leaf has a `prepare.py` and a pinned fingerprint (references and audio), and `verify --audio` passes
 on data built from the official downloads. Every recipe in `recipes/` has been run end to end over its benchmark(s) with this harness.
 
 Run-to-run differences to expect: batched inference is not bit-exact, so changing the number of shards or the
@@ -159,7 +162,7 @@ report per leaf is what `score` writes; these are the global score and the group
 
 `en` (WER %, lower is better):
 
-| recipe | WER | read | conversation | accent | domain | leaderboard |
+| recipe | WER | read | conversation | accent | domain-specific | leaderboard-aligned |
 |---|---:|---:|---:|---:|---:|---:|
 | `canary-180m-flash` | **12.72** | 3.27 | 19.44 | 14.90 | 11.96 | 7.96 |
 | `parakeet-tdt_ctc-110m` | **13.16** | 4.10 | 19.62 | 15.71 | 12.03 | 8.48 |
@@ -167,9 +170,9 @@ report per leaf is what `score` writes; these are the global score and the group
 | `whisper-small.en` | **15.34** | 4.94 | 22.45 | 18.54 | 14.63 | 9.79 |
 | `xiaomi-zipformer-small-streaming-c64` | **22.59** | 12.44 | 27.21 | 29.95 | 24.55 | 15.29 |
 
-`zh` (CER %, lower is better):
+`zh` (MER %, lower is better):
 
-| recipe | CER | read | conversation | accent | domain | codeswitch | child-senior |
+| recipe | MER | read | conversation | accent | domain-specific | code-switching | child-senior |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `paraformer-zh` | **11.16** | 3.66 | 15.86 | 9.35 | 4.55 | 9.60 | 12.72 |
 | `sensevoice-small` | **11.55** | 4.30 | 16.25 | 9.49 | 5.38 | 9.37 | 13.23 |

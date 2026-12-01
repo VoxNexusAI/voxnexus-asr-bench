@@ -17,6 +17,7 @@ class Benchmark:
     groups: dict            # group -> component -> [leaf id]
     fingerprints: dict      # leaf id -> {"n": int, "seconds": float, "ref_sha256": str, "audio_sha256": str}
     audio_tool_dependent: tuple = ()    # leaf prefixes whose audio may differ by a few samples between library versions
+    title: str = ""                     # display name (e.g. "Open VN Mandarin"); `name` is the command-line id
 
     @property
     def components(self) -> dict:
@@ -35,7 +36,7 @@ def load(name_or_path: str) -> Benchmark:
     path = _path(name_or_path)
     d = yaml.safe_load(open(path, encoding="utf-8"))
     b = Benchmark(d["name"], d["version"], d["lang"], d["metric"], d["groups"], d.get("fingerprints") or {},
-                  tuple(d.get("audio_tool_dependent") or ()))
+                  tuple(d.get("audio_tool_dependent") or ()), d.get("title") or d["name"])
     seen = set()
     for x in b.leaves:
         assert x not in seen, f"{b.name}: leaf {x} listed twice"
@@ -83,5 +84,5 @@ def aggregate(bench: Benchmark, leaf_scores: dict) -> dict:
             rows[c] = {"score": score, "leaves": {x: leaf_scores[x] for x in leaves}}
             all_components.append(score)
         groups[g] = {"score": _mean2([r["score"] for r in rows.values()]), "components": rows}
-    return {"benchmark": bench.name, "version": bench.version, "metric": bench.metric, "score": _mean2(all_components),
+    return {"benchmark": bench.name, "title": bench.title, "version": bench.version, "metric": bench.metric, "score": _mean2(all_components),
             "n_components": len(all_components), "groups": groups}
