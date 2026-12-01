@@ -6,7 +6,7 @@
   <h1>Open VN</h1>
   <p>A multi-scenario Mandarin and English ASR benchmark, and the code to reproduce it.</p>
   <p>
-    <a href="docs/open-vn.md"><img src="https://img.shields.io/badge/Benchmark-Open%20VN%20v1-5C6EF8" alt="Open VN v1"></a>
+    <a href="docs/open-vn.md"><img src="https://img.shields.io/badge/Benchmark-Open%20VN-5C6EF8" alt="Open VN"></a>
     <a href="https://huggingface.co/cybernexusai/VoxNexus-ASR-zh-28M-v1"><img src="https://img.shields.io/badge/%F0%9F%A4%97-VoxNexus--ASR--zh--28M--v1-FFD21E" alt="VoxNexus-ASR-zh-28M-v1"></a>
     <a href="https://huggingface.co/cybernexusai/VoxNexus-ASR-en-24M-v1"><img src="https://img.shields.io/badge/%F0%9F%A4%97-VoxNexus--ASR--en--24M--v1-FFD21E" alt="VoxNexus-ASR-en-24M-v1"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue" alt="Apache-2.0"></a>

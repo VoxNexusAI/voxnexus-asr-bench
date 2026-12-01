@@ -1,4 +1,4 @@
-# Results on Open VN v1
+# Results on Open VN
 
 Error rates (%), lower is better: the benchmark score (macro average over all components) and the mean of each
 scenario group. Rows marked **VoxNexus-ASR** are from the technical report; the other rows were produced with the

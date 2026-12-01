@@ -1,4 +1,4 @@
-# Open VN benchmark (v1)
+# Open VN benchmark
 
 Open VN is the benchmark of the VoxNexus-ASR technical report (Section 4 and Appendix A). It has two halves,
 scored separately:

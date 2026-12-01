@@ -1,4 +1,4 @@
-# Open VN Mandarin (v1): the Mandarin half of the Open VN benchmark (VoxNexus-ASR technical report, Section 4). Definition,
+# Open VN Mandarin: the Mandarin half of the Open VN benchmark (VoxNexus-ASR technical report, Section 4). Definition,
 # composition and scoring rules are described in docs/open-vn.md. Changing any leaf, rule or normalizer means a
 # new version; `name` is the id used on the command line and in report file names, `title` is the display name.
 #
