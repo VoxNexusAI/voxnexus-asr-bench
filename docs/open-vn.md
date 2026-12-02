@@ -143,7 +143,7 @@ table and acronym / name tables that lower WER by about 0.4 on conversational se
 ### Long-form audio
 
 Recordings longer than the recipe's chunk length (`chunk_length_s`, 30 s by default; some recipes use the value that
-suits the model, e.g. 20 s for Paraformer-zh and SenseVoiceSmall) are cut at the lowest-energy 20 ms frame in the
+suits the model, e.g. 20 s for Paraformer-large and SenseVoiceSmall) are cut at the lowest-energy 20 ms frame in the
 last 40 % of each window (18–30 s for 30 s chunks), decoded chunk by chunk, and the joined transcript is scored as
 one utterance. Shorter recordings are decoded whole.
 

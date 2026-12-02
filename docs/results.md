@@ -13,7 +13,7 @@ configurations.
 | **VoxNexus-ASR-zh-28M-v1** | 25.8M | streaming 0.96 s | **12.76** | 6.32 | 17.01 | 10.73 | 7.33 | 9.75 | 15.20 |
 | `paraformer-zh` | 220M | offline | 11.16 | 3.66 | 15.86 | 9.35 | 4.55 | 9.60 | 12.72 |
 | `sensevoice-small` | 234M | offline | 11.55 | 4.30 | 16.25 | 9.49 | 5.38 | 9.37 | 13.23 |
-| `paraformer-zh-small-int8` | ≈80M | offline | 13.68 | 5.57 | 18.63 | 11.04 | 6.80 | 12.68 | 15.02 |
+| `paraformer-zh-small-int8` | 71M | offline | 13.68 | 5.57 | 18.63 | 11.04 | 6.80 | 12.68 | 15.02 |
 | `xiaomi-zipformer-small-streaming-c64` | 35M | streaming 1.28 s | 16.39 | 7.29 | 21.97 | 14.55 | 9.05 | 12.37 | 20.17 |
 | `sherpa-zipformer-small-ctc-zh-streaming` | ≈23M | streaming 0.64 s | 24.38 | 9.11 | 29.78 | 21.13 | 12.01 | 27.25 | 31.70 |
 | `whisper-small` | 244M | offline | 34.49 | 11.45 | 40.83 | 33.01 | 16.32 | 41.14 | 46.58 |

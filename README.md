@@ -60,17 +60,18 @@ Macro error rate (%), lower is better. Scores by scenario group: [docs/results.m
 |---|---:|---|:---:|:---:|
 | **VoxNexus-ASR-v1** (zh-28M / en-24M) | 25.8M / 23.5M | offline | **11.35** | **11.81** |
 | **VoxNexus-ASR-v1** (zh-28M / en-24M) | 25.8M / 23.5M | streaming 0.96 s | **12.76** | **13.09** |
-| Paraformer-zh | 220M | offline | 11.16 | – |
+| Paraformer-large | 220M | offline | 11.16 | – |
 | SenseVoiceSmall | 234M | offline | 11.55 | 14.27 |
 | Canary-180M-Flash | 182M | offline | – | 12.72 |
 | Parakeet TDT-CTC 110M | 114M | offline | – | 13.16 |
-| Paraformer-zh small (int8) | ≈80M | offline | 13.68 | – |
+| Paraformer | 71M | offline | 13.68 | – |
 | Whisper small / small.en | 244M | offline | 34.49 | 15.34 |
 | Xiaomi Zipformer Small | 35M | streaming 1.28 s | 16.39 | 22.59 |
-| sherpa Zipformer Small CTC (zh) | ≈23M | streaming 0.64 s | 24.38 | – |
+| Zipformer Small CTC (zh) | ≈23M | streaming 0.64 s | 24.38 | – |
 
 VoxNexus-ASR numbers are from the technical report; the other rows were produced with the recipes in
-[`recipes/`](recipes). The technical report compares 38 Mandarin and 77 English model configurations.
+[`recipes/`](recipes) and agree with the report within 0.04. The technical report compares 38 Mandarin and 77 English
+model configurations.
 
 ## VoxNexus-ASR models
 
