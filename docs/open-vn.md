@@ -10,7 +10,7 @@ scored separately:
 | Duration (scored utterances) | ≈380.0 h | ≈865.6 h |
 | Scored utterances | 286,255 | 249,086 |
 | Scenario groups | read, conversation, accent, domain-specific, code-switching, child & senior | read, conversation, accent, domain-specific, leaderboard-aligned |
-| Metric | MER (macro average over components) | WER (macro average over components) |
+| Metric | CER (macro average over components) | WER (macro average over components) |
 
 The definitions are `benchmarks/zh.yaml` and `benchmarks/en.yaml`; everything below can be recomputed from them and
 from the `corpora/<corpus>/prepare.py` scripts. The command-line ids are `zh` and `en`
@@ -89,10 +89,10 @@ files, Hugging Face revisions or archive names are in each `prepare.py` docstrin
 |  | AfriSpeech-Dialog medical (`afrispeech-dialog-medical`) | 1 | intronhealth/afrispeech-dialog, all medical conversations | 20 | 2.07 | long-form [S] | CC BY-NC-SA 4.0 |
 |  | GigaSpeechBench domain (`gigaspeechbench-domain`) | 12 | speechcolab/GigaSpeechBench, 12 domain sets | 71,135 | 126.76 | official segment protocol; annotation marks removed | none stated |
 | leaderboard-aligned | AMI-Cleaned (`ami-cleaned`) | 1 | hf-audio/open-asr-leaderboard | 7,719 | 7.98 | as published | CC BY 4.0 |
-|  | Earnings-22 Cleaned-AA (`earnings22-cleaned-aa`) | 1 | ArtificialAnalysis/Earnings22-Cleaned-AA | 6 | 1.92 | chunks joined into 6 calls [S] | Apache-2.0 (original CC BY-SA 4.0) |
+|  | Earnings22-Cleaned-AA (`earnings22-cleaned-aa`) | 1 | ArtificialAnalysis/Earnings22-Cleaned-AA | 6 | 1.92 | chunks joined into 6 calls [S] | Apache-2.0 (original CC BY-SA 4.0) |
 |  | GigaSpeech-Cleaned (`gigaspeech-cleaned`) | 1 | hf-audio/open-asr-leaderboard | 18,760 | 35.14 | as published | Apache-2.0 |
 |  | SPGISpeech (`spgispeech`) | 1 | hf-audio/open-asr-leaderboard | 39,341 | 100.00 | as published | Kensho user agreement |
-|  | Monsoon en-IN (`monsoonasr-en-in`) | 1 | VoiceArena/MonsoonASR-Open-ASR-leaderboard-en-IN, test | 2,102 | 5.62 | as published | CC BY 4.0 |
+|  | Voice Arena Monsoon en-IN (`monsoonasr-en-in`) | 1 | VoiceArena/MonsoonASR-Open-ASR-leaderboard-en-IN, test | 2,102 | 5.62 | as published | CC BY 4.0 |
 |  | VoxPopuli-Cleaned-AA (`voxpopuli-cleaned-aa`) | 1 | hf-audio/open-asr-leaderboard | 628 | 1.98 | as published | CC0 |
 |  | URGENT 2024 noisy (`urgent2024-noisy`) | 1 | urgent-challenge/urgent2024_official, test_nonblind noisy | 1,000 | 1.92 | bracket characters removed (as the leaderboard) | CC BY-NC-SA 4.0 |
 | **total** | 27 components | 60 | | **249,086** | **865.6** | | |
@@ -109,9 +109,9 @@ corpus-level rate, not a mean of per-utterance rates), and N the number of refer
 - **English: WER.** A token is a word after normalization. Alignment merges compound words, so `white paper` and
   `whitepaper` count as 0 errors (kaldialign `edit_distance(merge_compounds=True)`, the same as the Open ASR
   Leaderboard).
-- **Mandarin: MER (mixed error rate).** A token is one Chinese character or one run of Latin letters / digits, so
-  code-switched speech is scored by Chinese characters and English words together. On text without Latin words this
-  is the character error rate (CER). Plain Levenshtein alignment, no compound merging.
+- **Mandarin: CER.** A token is one Chinese character, one digit or one English word: the Fun-ASR normalization
+  writes numbers as digits and splits them one by one (`三百二十五` and `325` both become `3 2 5`), and English words in
+  code-switched speech stay whole. Plain Levenshtein alignment, no compound merging.
 
 **Aggregation.** component = mean of its leaves; group = mean of its components; global score = mean of **all**
 components (20 for Mandarin, 27 for English). Every mean is unweighted and every level is rounded to 2 decimals
@@ -125,7 +125,7 @@ Applied identically to references and model outputs at scoring time; adapters re
 |---|---|---|
 | bracket guard | an unbalanced bracket, or a bracketed span longer than 10 words, loses only the bracket character; short annotations such as `[noise]` are removed as usual | same |
 | normalizer | Whisper `EnglishTextNormalizer` as used by the Open ASR Leaderboard in September 2025 (spelling variants, numbers to digits, fillers, punctuation) | Fun-ASR mixed Chinese/English normalization: Latin segments through the Whisper normalizer; Chinese segments text normalization then inverse normalization, so `2024` and `二零二四` match; traditional to simplified |
-| tokens | words | NFKC, lower case, punctuation dropped, one token per Chinese character, one per run of Latin letters/digits |
+| tokens | words | NFKC, lower case, punctuation dropped, one token per Chinese character, per digit (the Fun-ASR pipeline splits digits) and per English word |
 
 The bracket guard exists because long recordings are scored as one string: without it, a single unclosed `(` in a
 model's output makes the Whisper regexes delete everything up to the next `)`, possibly hours of text.
@@ -164,7 +164,7 @@ comparable with numbers reported under the publishers' own protocols.
   0 of the 7-channel glasses, 48 to 16 kHz. *close* is the glasses wearer, *far* the conversation partner (different
   sentences). Both speakers are on the same audio, so a segment can contain an interjection by the other person that
   its reference does not have.
-- **EdAcc** (English, accent; 40 recordings, 17.5 h). Whole recordings of the v1.0 release. The read passage at the
+- **EdAcc** (English, conversation; 40 recordings, 17.5 h). Whole recordings of the v1.0 release. The read passage at the
   start of each recording, marked as not scored in the v1.0 protocol, is cut off after its last segment; the
   remaining stm segments are joined in time order (Kaldi special marks removed) and decoded as long-form audio. The
   official protocol is segment-level.
@@ -183,7 +183,7 @@ comparable with numbers reported under the publishers' own protocols.
 - **WenetSpeech TEST_NET** (Mandarin, conversation; 24,774 segments). 30 references, in three runs of consecutive
   segments whose official texts are shifted by one line, are replaced with the corrections published in the
   WenetSpeech issue tracker (wenet-e2e/WenetSpeech#63; `text_patches.jsonl`). TEST_MEETING is unchanged.
-- **Earnings-22 Cleaned-AA** (English, leaderboard-aligned; 6 calls, 1.92 h). References are Artificial Analysis's
+- **Earnings22-Cleaned-AA** (English, leaderboard-aligned; 6 calls, 1.92 h). References are Artificial Analysis's
   corrected full-call transcripts; the 341 published chunks are concatenated back into the six calls and decoded as
   long-form audio, not at the publisher's chunk boundaries.
 

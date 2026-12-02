@@ -5,9 +5,9 @@ scenario group. Rows marked **VoxNexus-ASR** are from the technical report; the 
 recipes in [`recipes/`](../recipes) and this harness. The technical report covers 38 Mandarin and 77 English model
 configurations.
 
-## Open VN Mandarin (MER)
+## Open VN Mandarin (CER)
 
-| Model | Params | Mode | **MER** | Read | Conversation | Accent | Domain-specific | Code-switching | Child & senior |
+| Model | Params | Mode | **CER** | Read | Conversation | Accent | Domain-specific | Code-switching | Child & senior |
 |---|---:|---|---:|---:|---:|---:|---:|---:|---:|
 | **VoxNexus-ASR-zh-28M-v1** | 25.8M | offline | **11.35** | 5.42 | 15.16 | 9.81 | 6.37 | 8.79 | 13.53 |
 | **VoxNexus-ASR-zh-28M-v1** | 25.8M | streaming 0.96 s | **12.76** | 6.32 | 17.01 | 10.73 | 7.33 | 9.75 | 15.20 |

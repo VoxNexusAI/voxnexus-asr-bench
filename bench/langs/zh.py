@@ -1,10 +1,10 @@
-"""Mandarin Chinese: Fun-ASR mixed Chinese/English TN+ITN, mixed error rate (MER).
+"""Mandarin Chinese: Fun-ASR mixed Chinese/English TN+ITN, character error rate (CER).
 
 Pipeline: Fun-ASR ``normalize_line`` (Latin segments go through the English normalizer; Chinese segments
 get TN then ITN, so ``2024`` and ``二零二四`` end up identical; traditional -> simplified), then NFKC,
-lower-case, drop punctuation/symbols, and split every CJK character into its own token. Runs of Latin
-letters/digits stay one token, so code-switched text is scored as a mixed character/word error rate (MER);
-on text without Latin words this is the character error rate (CER).
+lower-case, drop punctuation/symbols, and split every CJK character into its own token. The Fun-ASR pipeline
+already splits digits one by one (`2024` -> `2 0 2 4`) and keeps each English word whole, so a token is one
+Chinese character, one digit or one English word; code-switched speech is scored on the same scale.
 """
 import unicodedata
 
@@ -39,4 +39,4 @@ def normalize(s: str) -> str:
     return " ".join("".join(out).split())
 
 
-LANG = Lang(code="zh", normalize=normalize, merge_compounds=False, metric="MER")
+LANG = Lang(code="zh", normalize=normalize, merge_compounds=False, metric="CER")

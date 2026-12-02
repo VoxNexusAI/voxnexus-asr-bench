@@ -21,7 +21,7 @@ heavy accents, Mandarin–English code-switching, and the voices of children and
 scenarios into one benchmark built from **47 public test sets (116 evaluation units, ≈1,246 h)**.
 
 - **Fair scores.** Each component counts equally (macro average), so no single large corpus dominates.
-  Mandarin uses mixed error rate (MER), English word error rate (WER).
+  Mandarin uses character error rate (CER), English word error rate (WER).
 - **Nothing redistributed.** A `prepare.py` per corpus converts *your* official download into 16 kHz FLAC and a
   manifest; every evaluation unit is pinned by a fingerprint (utterance count, duration, reference and audio hashes)
   that `verify` checks before scoring.
@@ -48,7 +48,7 @@ Mandarin Heavy Accent · SpeechIO, GigaSpeechBench · CS-Dialogue, TALCS, ASCEND
 
 **English corpora:** LibriSpeech, FLEURS · Rev16, AppTek Call-Center, EdAcc, AMI, CHiME-6, MMCSG ·
 AfriSpeech-Dialog, Svarah, ICNALE, CORAAL, GigaSpeechBench · Earnings-21, NPTEL2020 · the seven Open ASR
-Leaderboard sets (AMI, Earnings-22, GigaSpeech, SPGISpeech, Monsoon en-IN, VoxPopuli, URGENT 2024)
+Leaderboard sets (AMI, Earnings-22, GigaSpeech, SPGISpeech, Voice Arena Monsoon en-IN, VoxPopuli, URGENT 2024)
 
 Every corpus, its split, processing and license: **[docs/open-vn.md](docs/open-vn.md)**.
 
@@ -56,7 +56,7 @@ Every corpus, its split, processing and license: **[docs/open-vn.md](docs/open-v
 
 Macro error rate (%), lower is better. Scores by scenario group: [docs/results.md](docs/results.md).
 
-| Model | Params | Mode | Mandarin MER | English WER |
+| Model | Params | Mode | Mandarin CER | English WER |
 |---|---:|---|:---:|:---:|
 | **VoxNexus-ASR-v1** (zh-28M / en-24M) | 25.8M / 23.5M | offline | **11.35** | **11.81** |
 | **VoxNexus-ASR-v1** (zh-28M / en-24M) | 25.8M / 23.5M | streaming 0.96 s | **12.76** | **13.09** |
@@ -133,7 +133,7 @@ Normalization happens at scoring time, identically for every model, so the adapt
 - **English:** Whisper `EnglishTextNormalizer` (pinned to the Open ASR Leaderboard's 2025-09 version), word tokens,
   compound words merged during alignment (`white paper` = `whitepaper`).
 - **Mandarin:** Fun-ASR mixed Chinese–English normalization (`2024` = `二零二四`, traditional → simplified); one
-  token per Chinese character and per run of Latin letters or digits.
+  token per Chinese character, per digit and per English word.
 - **Not scored:** utterances with an empty normalized reference (3,742 English, 11 Mandarin) and audio under 50 ms.
 - **Long recordings** are cut at the quietest point near the chunk limit, decoded chunk by chunk, and scored as one
   utterance.
